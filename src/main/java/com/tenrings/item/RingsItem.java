@@ -140,7 +140,6 @@ public class RingsItem extends Item {
         for (int i : powers(stack)) {
             tooltip.accept(Component.literal(" ").append(RingPower.name(i)).append(": ").append(Component.translatable("power.tenrings." + RingPower.id(i) + ".info")).withStyle(s -> s.withColor(RingPower.color(i))));
         }
-        if (rings == RingPower.ALL) tooltip.accept(Component.translatable("tooltip.tenrings.fly").withStyle(s -> s.withColor(RingPower.ULTIMATE_COLOR)));
-        else tooltip.accept(Component.translatable("tooltip.tenrings.anvil").withStyle(s -> s.withColor(0xAAAAAA)));
+        if (rings != RingPower.ALL) tooltip.accept(Component.translatable("tooltip.tenrings.anvil").withStyle(s -> s.withColor(0xAAAAAA)));
     }
 }

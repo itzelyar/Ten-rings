@@ -7,7 +7,7 @@ import net.minecraft.network.chat.Component;
 public enum RingPower {
     //         color      seconds until it is ready again, ticks its ring is away
     POWER(     0xF23C3C,  4,   10),
-    MOVEMENT(  0x6CF5CF,  0.8, 10),
+    MOVEMENT(  0x6CF5CF,  1.2, 10),
     FIRE(      0xFF8A1E,  6,   42),
     ICE(       0x8FE3FF,  7,   20),
     LIGHTNING( 0xFFE94A,  6,   28),

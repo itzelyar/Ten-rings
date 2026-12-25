@@ -28,7 +28,7 @@ All other chests have a tiny chance (2%) for any of the ten stones. Stones are o
 - **Right-click**: use the chosen power
 - **Ctrl + scroll**: choose another power (the bar is on the left side)
 - **Left-click**: throw all your rings. They hit on the way out and on the way back
-- **All ten rings**: press jump twice to fly, and there is an 11th power: all ten hit one place together
+- **All ten rings**: there is an 11th power: all ten hit one place together
 
 You can't throw your rings while one of them is using its power, and you can't use a power while they are thrown.
 

@@ -33,7 +33,7 @@ public final class Powers {
             allTen(level, player);
             return;
         }
-        FlyingRing.callBack(level, player, RingPower.values()[power]); // maybe it was below his feet
+        FlyingRing.callBack(level, player, RingPower.values()[power]); // maybe it is still away
         switch (RingPower.values()[power]) {
             case POWER -> power(level, player, strength);
             case MOVEMENT -> movement(level, player, strength);
@@ -86,9 +86,9 @@ public final class Powers {
     private static void movement(ServerLevel level, ServerPlayer player, double strength) {
         Vec3 look = player.getLookAngle(), c = player.position().add(0.0, 0.6, 0.0);
         boolean jump = player.isShiftKeyDown();
-        Fx.push(player, jump ? new Vec3(look.x * 0.6, 2.5, look.z * 0.6) : new Vec3(look.x * 3.2, look.y * 2.2 + 0.25, look.z * 3.2));
+        Fx.push(player, jump ? new Vec3(look.x * 0.5, 2.2, look.z * 0.5) : new Vec3(look.x * 2.7, look.y * 1.9 + 0.25, look.z * 2.7));
         player.resetFallDistance();
-        player.addEffect(new MobEffectInstance(MobEffects.SPEED, 80, 1));
+        player.addEffect(new MobEffectInstance(MobEffects.SPEED, 60, 0));
         FlyingRing.cast(level, player, RingPower.MOVEMENT, FlyingRing.HOOP, c, jump ? new Vec3(0.0, 1.0, 0.0) : look, 10);
         level.sendParticles(ParticleTypes.CLOUD, c.x, c.y, c.z, 25, 0.4, 0.3, 0.4, 0.12);
         Fx.sound(level, c, SoundEvents.ENDER_DRAGON_FLAP, 1.0F, jump ? 0.8F : 1.4F);
@@ -102,7 +102,7 @@ public final class Powers {
                 for (double d = 0.0; d <= 1.0; d += 0.25) { // he is fast, so look at every place on his way
                     for (LivingEntity e : Fx.foes(l, p, last[0].add(way.scale(d)), 1.5)) {
                         if (!hit.add(e.getUUID())) continue;
-                        Fx.hurt(l, p, e, 8.0 * strength);
+                        Fx.hurt(l, p, e, 5.0 * strength);
                         if (!isHeavy(e)) Fx.push(e, look.scale(0.9).add(0.0, 0.45, 0.0));
                     }
                 }

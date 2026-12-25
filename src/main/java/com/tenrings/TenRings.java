@@ -65,7 +65,7 @@ public final class TenRings {
     public static final RegistryObject<Item> RING_SET = ITEMS.register("rings",
             () -> new RingsItem(null, new Item.Properties().setId(ITEMS.key("rings")).stacksTo(1).fireResistant().rarity(Rarity.EPIC)));
 
-    /** One ring in the air: thrown, turning around you, or below your feet. */
+    /** One ring in the air: thrown, turning around you, or doing its power. */
     public static final RegistryObject<EntityType<FlyingRing>> FLYING_RING = ENTITIES.register("flying_ring",
             () -> EntityType.Builder.<FlyingRing>of(FlyingRing::new, MobCategory.MISC)
                     .sized(0.6F, 0.25F)

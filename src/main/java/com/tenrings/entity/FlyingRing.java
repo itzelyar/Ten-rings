@@ -30,7 +30,6 @@ import java.util.UUID;
  *
  *  THROWN  flies to where you looked, and comes back to you. Hits on both ways
  *  SHIELD  turns around you
- *  FEET    lies below your feet while you fly with ten rings
  *  ABOVE   turns above you, before all ten hit together
  *
  * And each ring does its own power:
@@ -45,7 +44,7 @@ import java.util.UUID;
  *  CLOCK   lies on the ground around you                      (time)
  */
 public class FlyingRing extends ThrowableProjectile {
-    public static final int THROWN = 0, SHIELD = 1, FEET = 2, ABOVE = 3,
+    public static final int THROWN = 0, SHIELD = 1, ABOVE = 3,
             PUNCH = 10, HOOP = 11, GUN = 12, WAVE = 13, ZAP = 14, LIFT = 16, HEAL = 17, GATE = 18, CLOCK = 19;
     /** WAVE: the ring needs so long to reach the ground. LIFT: when it falls down, and when it hits the ground. */
     public static final int WAVE_FALL = 6, LIFT_FALL = 28, LIFT_HIT = 32;
@@ -190,7 +189,7 @@ public class FlyingRing extends ThrowableProjectile {
         return switch (this.getMode()) {
             case PUNCH, HOOP, GATE -> this.xyz();
             case GUN -> this.getOwner() == null ? null : this.getOwner().getLookAngle();
-            case FEET, WAVE, LIFT, HEAL, CLOCK -> new Vec3(0.0, 1.0, 0.0);
+            case WAVE, LIFT, HEAL, CLOCK -> new Vec3(0.0, 1.0, 0.0);
             default -> null;
         };
     }
@@ -199,10 +198,6 @@ public class FlyingRing extends ThrowableProjectile {
         int place = this.entityData.get(DATA_PLACE) / 100, count = Math.max(1, this.entityData.get(DATA_PLACE) % 100);
         double part = Math.PI * 2.0 * place / count;
         return switch (this.getMode()) {
-            case FEET -> {
-                double a = time * 0.22 + part, r = place % 2 == 0 ? 0.42 : 0.8;
-                yield owner.position().add(Math.cos(a) * r, -0.3 - (place % 2) * 0.12, Math.sin(a) * r);
-            }
             case ABOVE -> {
                 double a = time * 0.12 + time * time * 0.004 + part, up = Math.min(1.0, time / 14.0);
                 yield above(owner).scale(up).add(owner.position().add(0.0, 1.0, 0.0).scale(1.0 - up)).add(Math.cos(a) * 1.7 * up, 0.0, Math.sin(a) * 1.7 * up);
@@ -255,7 +250,6 @@ public class FlyingRing extends ThrowableProjectile {
             this.hit(level, player, before, now);
             if (this.tickCount - this.entityData.get(DATA_PLACE) / 100 * DELAY >= OUT + BACK) this.discard(); // back on his arm
         }
-        if (this.getMode() == FEET && !player.getAbilities().flying) this.discard();
     }
 
     private void hit(ServerLevel level, ServerPlayer player, Vec3 before, Vec3 now) {

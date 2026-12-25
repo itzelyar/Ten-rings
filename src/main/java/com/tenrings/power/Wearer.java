@@ -1,6 +1,5 @@
 package com.tenrings.power;
 
-import com.tenrings.Config;
 import com.tenrings.TenRings;
 import com.tenrings.entity.FlyingRing;
 import com.tenrings.item.RingsItem;
@@ -21,7 +20,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 
-/** Everything that goes on for a while: long powers, the shield, and flying with ten rings. */
+/** Everything that goes on for a while: long powers and the shield. */
 public final class Wearer {
     private Wearer() {}
 
@@ -40,9 +39,9 @@ public final class Wearer {
     }
 
     private static final Map<UUID, List<Running>> RUNNING = new HashMap<>();
-    private static final Map<UUID, Integer> SHIELD = new HashMap<>(), FEET = new HashMap<>();
+    private static final Map<UUID, Integer> SHIELD = new HashMap<>();
     private static final Set<UUID> WITH_TEN = new HashSet<>();
-    /** In the player's data, so that he can't keep flying after he has left the game. */
+    /** In the player's data, see stopFlying. */
     private static final String FLIES = "TenRingsFlight";
 
     static void run(ServerPlayer player, Effect effect) {
@@ -75,37 +74,22 @@ public final class Wearer {
         int rings = RingsItem.rings(held);
         RingsItem.updatePicture(held);
         if ((rings & RingPower.MOVEMENT.bit()) != 0 || (rings & RingPower.GRAVITY.bit()) != 0) player.resetFallDistance(); // these two don't let you fall
-        fly(level, player, rings);
+        stopFlying(player);
         if (rings == RingPower.ALL && WITH_TEN.add(id)) {
             AdvancementHolder advancement = level.getServer().getAdvancements().get(TenRings.id("ten_rings"));
             if (advancement != null) player.getAdvancements().award(advancement, "done");
         }
     }
 
-    private static void fly(ServerLevel level, ServerPlayer player, int rings) {
-        boolean may = rings == RingPower.ALL && Config.FLIGHT.get();
-        boolean mine = player.getPersistentData().getBooleanOr(FLIES, false);
-        if (may && !player.getAbilities().mayfly) {
-            player.getAbilities().mayfly = true;
-            player.getPersistentData().putBoolean(FLIES, true);
-            player.onUpdateAbilities();
-        } else if (!may && mine) {
-            player.getPersistentData().putBoolean(FLIES, false);
-            if (!player.isCreative() && !player.isSpectator()) {
-                player.getAbilities().mayfly = false;
-                player.getAbilities().flying = false;
-                player.resetFallDistance();
-                player.onUpdateAbilities();
-            }
-        }
-        if (!may || !player.getAbilities().flying || player.isSpectator()) {
-            FEET.remove(player.getUUID()); // so that they come at once when he flies again
-            return;
-        }
+    /** Version 1.0 and 1.1 let you fly with ten rings. Whoever still can from back then, can't any more. */
+    private static void stopFlying(ServerPlayer player) {
+        if (!player.getPersistentData().getBooleanOr(FLIES, false)) return;
+        player.getPersistentData().putBoolean(FLIES, false);
+        if (player.isCreative() || player.isSpectator()) return;
+        player.getAbilities().mayfly = false;
+        player.getAbilities().flying = false;
         player.resetFallDistance();
-        if (has(FEET, player) || !Cooldowns.canThrow(player, 0)) return; // they are somewhere else
-        FEET.put(player.getUUID(), now(player) + 100); // the rings carry him: they turn below his feet
-        for (int i = 0; i < RingPower.COUNT; i++) FlyingRing.around(level, player, i, i, RingPower.COUNT, FlyingRing.FEET, 100);
+        player.onUpdateAbilities();
     }
 
     public static void onHurt(LivingHurtEvent event) {
@@ -127,7 +111,6 @@ public final class Wearer {
         Cooldowns.thrown(player, FlyingRing.THROW_TICKS + 3);
         ServerLevel level = player.level();
         FlyingRing.callBack(level, player);
-        FEET.remove(player.getUUID());
         List<Integer> own = new ArrayList<>();
         for (int i = 0; i < RingPower.COUNT; i++) {
             if ((rings & 1 << i) != 0) own.add(i);
@@ -142,7 +125,6 @@ public final class Wearer {
         UUID id = player.getUUID();
         RUNNING.remove(id);
         SHIELD.remove(id);
-        FEET.remove(id);
         WITH_TEN.remove(id);
     }
 }
