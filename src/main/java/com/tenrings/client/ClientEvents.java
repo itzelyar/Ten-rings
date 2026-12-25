@@ -19,6 +19,7 @@ public final class ClientEvents {
         event.registerLayerDefinition(ArmRingsModel.LAYER, ArmRingsModel::createWide);
         event.registerLayerDefinition(ArmRingsModel.SLIM, ArmRingsModel::createSlim);
         event.registerLayerDefinition(FlyingRingRenderer.RingModel.LAYER, FlyingRingRenderer.RingModel::createBodyLayer);
+        event.registerLayerDefinition(FlyingRingRenderer.RingModel.BIG_LAYER, FlyingRingRenderer.RingModel::createBigLayer);
     }
 
     @SubscribeEvent

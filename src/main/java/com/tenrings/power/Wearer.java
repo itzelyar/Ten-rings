@@ -40,7 +40,7 @@ public final class Wearer {
     }
 
     private static final Map<UUID, List<Running>> RUNNING = new HashMap<>();
-    private static final Map<UUID, Integer> SHIELD = new HashMap<>(), THROWN = new HashMap<>(), FEET = new HashMap<>();
+    private static final Map<UUID, Integer> SHIELD = new HashMap<>(), FEET = new HashMap<>();
     private static final Set<UUID> WITH_TEN = new HashSet<>();
     /** In the player's data, so that he can't keep flying after he has left the game. */
     private static final String FLIES = "TenRingsFlight";
@@ -73,6 +73,7 @@ public final class Wearer {
         }
         ItemStack held = RingsItem.held(player);
         int rings = RingsItem.rings(held);
+        RingsItem.updatePicture(held);
         if ((rings & RingPower.MOVEMENT.bit()) != 0 || (rings & RingPower.GRAVITY.bit()) != 0) player.resetFallDistance(); // these two don't let you fall
         fly(level, player, rings);
         if (rings == RingPower.ALL && WITH_TEN.add(id)) {
@@ -102,7 +103,7 @@ public final class Wearer {
             return;
         }
         player.resetFallDistance();
-        if (has(FEET, player) || has(THROWN, player) || has(SHIELD, player)) return;
+        if (has(FEET, player) || !Cooldowns.canThrow(player, 0)) return; // they are somewhere else
         FEET.put(player.getUUID(), now(player) + 100); // the rings carry him: they turn below his feet
         for (int i = 0; i < RingPower.COUNT; i++) FlyingRing.around(level, player, i, i, RingPower.COUNT, FlyingRing.FEET, 100);
     }
@@ -122,8 +123,8 @@ public final class Wearer {
     public static void throwRings(ServerPlayer player) {
         ItemStack stack = player.getMainHandItem();
         int rings = RingsItem.rings(stack);
-        if (rings == 0 || player.isSpectator() || !player.isAlive() || has(THROWN, player)) return;
-        THROWN.put(player.getUUID(), now(player) + FlyingRing.THROW_TICKS + 3);
+        if (rings == 0 || player.isSpectator() || !player.isAlive() || !Cooldowns.canThrow(player, 2)) return;
+        Cooldowns.thrown(player, FlyingRing.THROW_TICKS + 3);
         ServerLevel level = player.level();
         FlyingRing.callBack(level, player);
         FEET.remove(player.getUUID());
@@ -141,7 +142,6 @@ public final class Wearer {
         UUID id = player.getUUID();
         RUNNING.remove(id);
         SHIELD.remove(id);
-        THROWN.remove(id);
         FEET.remove(id);
         WITH_TEN.remove(id);
     }

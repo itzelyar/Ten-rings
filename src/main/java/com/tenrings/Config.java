@@ -11,9 +11,12 @@ public final class Config {
     public static final ForgeConfigSpec.DoubleValue STONE_CHANCE = B
             .comment("How easy it is to find Magic Stones. 1.0 = normal, 2.0 = twice as many, 0.0 = there are none")
             .defineInRange("magicStoneChance", 1.0, 0.0, 100.0);
-    public static final ForgeConfigSpec.DoubleValue RING_DAMAGE = B
-            .comment("Left-click: damage of each ring you throw. It can hit on its way out and again on its way back")
-            .defineInRange("thrownRingDamage", 4.0, 0.0, 1000.0);
+    public static final ForgeConfigSpec.DoubleValue THROW_DAMAGE = B
+            .comment("Left-click: damage of the whole throw with one ring. It can hit on its way out and again on its way back")
+            .defineInRange("throwDamage", 4.0, 0.0, 1000.0);
+    public static final ForgeConfigSpec.DoubleValue THROW_BONUS = B
+            .comment("Left-click: every other ring you throw makes the whole throw this much stronger (0.2 = 20%, so ten rings do about 11 damage)")
+            .defineInRange("throwBonusPerRing", 0.2, 0.0, 10.0);
     public static final ForgeConfigSpec.DoubleValue POWER_DAMAGE = B
             .comment("Damage of all powers. 1.0 = normal, 2.0 = twice as much")
             .defineInRange("powerDamageFactor", 1.0, 0.0, 100.0);

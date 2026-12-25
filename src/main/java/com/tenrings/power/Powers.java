@@ -2,7 +2,6 @@ package com.tenrings.power;
 
 import com.tenrings.Config;
 import com.tenrings.entity.FlyingRing;
-import com.tenrings.item.RingsItem;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -10,37 +9,41 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 
-/** What the ten rings can do. More rings make every power stronger. */
+/** What the ten rings can do. The ring itself always does the work, see FlyingRing. More rings make every power stronger. */
 public final class Powers {
     private Powers() {}
 
     public static void use(ServerPlayer player, int power, int count) {
         ServerLevel level = player.level();
-        double strength = 1.0 + Config.BONUS_PER_RING.get() * (count - 1);
+        double strength = RingPower.strength(count);
         if (power == RingPower.ULTIMATE) {
             allTen(level, player);
             return;
         }
+        FlyingRing.callBack(level, player, RingPower.values()[power]); // maybe it was below his feet
         switch (RingPower.values()[power]) {
             case POWER -> power(level, player, strength);
-            case MOVEMENT -> movement(level, player);
+            case MOVEMENT -> movement(level, player, strength);
             case FIRE -> fire(level, player, strength);
             case ICE -> ice(level, player, strength);
             case LIGHTNING -> lightning(level, player, strength, count);
-            case PROTECTION -> protection(level, player, strength);
+            case PROTECTION -> protection(level, player, strength, count);
             case GRAVITY -> gravity(level, player, strength);
             case LIFE -> life(level, player, strength);
-            case SPACE -> space(level, player);
+            case SPACE -> space(level, player, strength);
             case TIME -> time(level, player);
         }
     }
@@ -57,16 +60,17 @@ public final class Powers {
         Vec3 from = player.getEyePosition().subtract(0.0, 0.3, 0.0), look = player.getLookAngle();
         Set<UUID> hit = new HashSet<>();
         Fx.sound(level, from, SoundEvents.WARDEN_SONIC_BOOM, 1.0F, 1.4F);
+        FlyingRing.cast(level, player, RingPower.POWER, FlyingRing.PUNCH, from, look, 9);
         Wearer.run(player, (l, p, t) -> {
             Vec3 c = from.add(look.scale(1.5 + t * 1.3));
             double r = 1.0 + t * 0.32;
             Vec3 side = Math.abs(look.y) > 0.95 ? new Vec3(1.0, 0.0, 0.0) : look.cross(new Vec3(0.0, 1.0, 0.0)).normalize(), up = side.cross(look);
-            for (int i = 0; i < 22; i++) { // a ring that stands in the air
-                double a = Math.PI * 2.0 * i / 22.0;
+            for (int i = 0; i < 12; i++) { // dust around the ring
+                double a = Math.PI * 2.0 * i / 12.0;
                 Vec3 q = c.add(side.scale(Math.cos(a) * r)).add(up.scale(Math.sin(a) * r));
                 l.sendParticles(Fx.dust(color(RingPower.POWER), 1.8F), q.x, q.y, q.z, 1, 0.0, 0.0, 0.0, 0.0);
             }
-            l.sendParticles(ParticleTypes.EXPLOSION, c.x, c.y, c.z, 1, 0.0, 0.0, 0.0, 0.0);
+            if (t >= 4 && t % 2 == 0) l.sendParticles(ParticleTypes.EXPLOSION, c.x, c.y, c.z, 1, 0.0, 0.0, 0.0, 0.0); // not right in front of his eyes
             for (LivingEntity e : Fx.foes(l, p, c, r + 0.4)) {
                 if (!hit.add(e.getUUID())) continue;
                 Fx.hurt(l, p, e, 14.0 * strength);
@@ -78,29 +82,44 @@ public final class Powers {
 
     // ------------------------------------------------------------------ 2: movement
 
-    /** A dash to where you look. While sneaking: a jump high into the air. */
-    private static void movement(ServerLevel level, ServerPlayer player) {
+    /** A dash through the ring to where you look, and it hits everybody on the way. While sneaking: a jump very high into the air. */
+    private static void movement(ServerLevel level, ServerPlayer player, double strength) {
         Vec3 look = player.getLookAngle(), c = player.position().add(0.0, 0.6, 0.0);
         boolean jump = player.isShiftKeyDown();
-        Fx.push(player, jump ? new Vec3(look.x * 0.5, 1.9, look.z * 0.5) : new Vec3(look.x * 2.3, look.y * 1.6 + 0.25, look.z * 2.3));
+        Fx.push(player, jump ? new Vec3(look.x * 0.6, 2.5, look.z * 0.6) : new Vec3(look.x * 3.2, look.y * 2.2 + 0.25, look.z * 3.2));
         player.resetFallDistance();
+        player.addEffect(new MobEffectInstance(MobEffects.SPEED, 80, 1));
+        FlyingRing.cast(level, player, RingPower.MOVEMENT, FlyingRing.HOOP, c, jump ? new Vec3(0.0, 1.0, 0.0) : look, 10);
         level.sendParticles(ParticleTypes.CLOUD, c.x, c.y, c.z, 25, 0.4, 0.3, 0.4, 0.12);
         Fx.sound(level, c, SoundEvents.ENDER_DRAGON_FLAP, 1.0F, jump ? 0.8F : 1.4F);
+        Set<UUID> hit = new HashSet<>();
+        Vec3[] last = {player.getBoundingBox().getCenter()};
         Wearer.run(player, (l, p, t) -> {
             p.resetFallDistance();
-            Vec3 q = p.getBoundingBox().getCenter();
+            Vec3 q = p.getBoundingBox().getCenter(), way = q.subtract(last[0]);
             if (t < 14) l.sendParticles(Fx.dust(color(RingPower.MOVEMENT), 1.5F), q.x, q.y, q.z, 6, 0.25, 0.5, 0.25, 0.0);
-            return t > 100 || t > 5 && p.onGround();
+            if (!jump && t < 10 && way.length() < 8.0) {
+                for (double d = 0.0; d <= 1.0; d += 0.25) { // he is fast, so look at every place on his way
+                    for (LivingEntity e : Fx.foes(l, p, last[0].add(way.scale(d)), 1.5)) {
+                        if (!hit.add(e.getUUID())) continue;
+                        Fx.hurt(l, p, e, 8.0 * strength);
+                        if (!isHeavy(e)) Fx.push(e, look.scale(0.9).add(0.0, 0.45, 0.0));
+                    }
+                }
+            }
+            last[0] = q;
+            return t > 120 || t > 10 && p.onGround();
         });
     }
 
     // ------------------------------------------------------------------ 3: fire
 
-    /** A beam of fire for two seconds. It follows your eyes and goes through everybody. It never burns down blocks. */
+    /** A beam of fire for two seconds. It comes out of the ring, follows your eyes, and goes through everybody. It never burns down blocks. */
     private static void fire(ServerLevel level, ServerPlayer player, double strength) {
         Fx.sound(level, player.position(), SoundEvents.FIRECHARGE_USE, 1.2F, 0.6F);
+        FlyingRing.cast(level, player, RingPower.FIRE, FlyingRing.GUN, player.getEyePosition().add(player.getLookAngle().scale(1.7)), Vec3.ZERO, 42);
         Wearer.run(player, (l, p, t) -> {
-            Vec3 eye = p.getEyePosition(), look = p.getLookAngle(), end = Fx.end(l, p, eye, look, 20.0), from = eye.add(look.scale(1.8)).subtract(0.0, 0.45, 0.0);
+            Vec3 eye = p.getEyePosition(), look = p.getLookAngle(), end = Fx.end(l, p, eye, look, 20.0), from = eye.add(look.scale(2.0));
             Vec3 way = end.subtract(from);
             for (double d = 0.0; d < way.length(); d += 0.7) {
                 Vec3 q = from.add(way.normalize().scale(d));
@@ -114,7 +133,7 @@ public final class Powers {
                     Vec3 to = e.getBoundingBox().getCenter().subtract(eye);
                     double along = to.dot(look);
                     if (along < 0.0 || along > end.distanceTo(eye) + 0.8 || to.subtract(look.scale(along)).length() > 0.7 + e.getBbWidth() * 0.6 + e.getBbHeight() * 0.15) continue;
-                    if (Fx.hurt(l, p, e, 4.0 * strength)) e.igniteForSeconds(4.0F);
+                    if (Fx.hurt(l, p, e, 2.0 * strength)) e.igniteForSeconds(2.0F);
                 }
             }
             return t >= 40;
@@ -123,65 +142,93 @@ public final class Powers {
 
     // ------------------------------------------------------------------ 4: ice
 
-    /** A wave of ice around you. Whoever it reaches can't move for some seconds. */
+    /** The ring falls to the ground and becomes a wave of ice. Whoever it reaches is frozen, and at the end the ice breaks. */
     private static void ice(ServerLevel level, ServerPlayer player, double strength) {
         Vec3 c = player.position();
-        double reach = 7.0 + 2.0 * strength;
-        int ticks = (int) (70 * strength);
-        Set<UUID> hit = new HashSet<>();
-        Fx.sound(level, c, SoundEvents.GLASS_BREAK, 1.4F, 0.6F);
+        double reach = 9.0 + 2.0 * strength;
+        int frozen = (int) (60 + 30 * strength), grow = (int) Math.ceil((reach - 1.0) / 1.1);
+        Map<LivingEntity, Integer> caught = new HashMap<>(); // who, and until when
+        FlyingRing.cast(level, player, RingPower.ICE, FlyingRing.WAVE, c, new Vec3(reach, 0.0, 0.0), FlyingRing.WAVE_FALL + grow + 2);
         Fx.sound(level, c, SoundEvents.PLAYER_HURT_FREEZE, 1.4F, 0.7F);
-        Wearer.run(player, (l, p, t) -> {
-            double r = 1.0 + t * 1.1;
-            Fx.ring(l, c, r, ParticleTypes.SNOWFLAKE, (int) (r * 7.0));
-            Fx.ring(l, c.add(0.0, 0.5, 0.0), r, Fx.dust(color(RingPower.ICE), 1.8F), (int) (r * 4.0));
-            for (LivingEntity e : Fx.foes(l, p, c, r + 1.0)) {
-                if (!hit.add(e.getUUID())) continue;
-                Fx.hurt(l, p, e, 7.0 * strength);
-                e.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, ticks, 6));
-                e.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, ticks, 1));
-                e.setTicksFrozen(Math.max(e.getTicksFrozen(), 140 + ticks));
-                if (!isHeavy(e)) Fx.push(e, Vec3.ZERO);
-                Vec3 m = e.getBoundingBox().getCenter();
-                l.sendParticles(ParticleTypes.SNOWFLAKE, m.x, m.y, m.z, 25, 0.4, 0.6, 0.4, 0.02);
+        Wearer.run(player, (l, p, time) -> {
+            int t = time - FlyingRing.WAVE_FALL;
+            if (t < 0) return false;
+            if (t == 0) Fx.sound(l, c, SoundEvents.GLASS_BREAK, 1.4F, 0.6F);
+            if (t <= grow) {
+                double r = 1.0 + t * 1.1;
+                Fx.ring(l, c, r, ParticleTypes.SNOWFLAKE, (int) (r * 6.0));
+                for (LivingEntity e : Fx.foes(l, p, c, r + 1.0)) {
+                    if (caught.containsKey(e)) continue;
+                    caught.put(e, t + frozen);
+                    Fx.hurt(l, p, e, 10.0 * strength);
+                    e.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, frozen, 9));
+                    e.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, frozen, 4));
+                }
             }
-            return r > reach;
+            caught.entrySet().removeIf(entry -> {
+                LivingEntity e = entry.getKey();
+                if (!e.isAlive() || e.level() != l) return true;
+                Vec3 m = e.getBoundingBox().getCenter();
+                if (t >= entry.getValue()) { // the ice breaks
+                    Fx.hurt(l, p, e, 6.0 * strength);
+                    l.sendParticles(Fx.dust(color(RingPower.ICE), 1.8F), m.x, m.y, m.z, 30, 0.4, 0.7, 0.4, 0.0);
+                    Fx.sound(l, m, SoundEvents.GLASS_BREAK, 0.9F, 1.0F);
+                    return t > grow;
+                }
+                e.setTicksFrozen(Math.max(e.getTicksFrozen(), 150));
+                if (!isHeavy(e)) {
+                    Fx.push(e, new Vec3(0.0, Math.min(0.0, e.getDeltaMovement().y), 0.0));
+                    if (e instanceof Mob mob) mob.getNavigation().stop();
+                }
+                if (t % 4 == 0) l.sendParticles(ParticleTypes.SNOWFLAKE, m.x, m.y, m.z, 5, 0.35, e.getBbHeight() * 0.35, 0.35, 0.01);
+                return false;
+            });
+            return t > grow && caught.isEmpty();
         });
     }
 
     // ------------------------------------------------------------------ 5: lightning
 
-    /** Lightning out of your hand into the first enemy, and from there to the next one, and the next one... */
+    /** The ring flies to the first enemy, and from there to the next one, and the next one... with lightning behind it. */
     private static void lightning(ServerLevel level, ServerPlayer player, double strength, int count) {
-        Vec3 look = player.getLookAngle(), hand = player.getEyePosition().add(look.scale(0.8)).subtract(0.0, 0.35, 0.0);
+        Vec3 look = player.getLookAngle(), hand = player.getEyePosition().add(look.scale(1.2)).subtract(0.0, 0.3, 0.0);
         LivingEntity first = Fx.target(level, player, 26.0, 1.6);
+        FlyingRing ring = FlyingRing.cast(level, player, RingPower.LIGHTNING, FlyingRing.ZAP, hand, Vec3.ZERO, 28);
         Fx.sound(level, hand, SoundEvents.LIGHTNING_BOLT_IMPACT, 1.2F, 1.5F);
-        if (first == null) { // nobody is there: it hits the ground
-            zap(level, hand, Fx.end(level, player, player.getEyePosition(), look, 26.0));
-            return;
-        }
         Set<UUID> hit = new HashSet<>();
         LivingEntity[] now = {first};
         Vec3[] from = {hand};
-        int[] left = {4 + count};
-        double[] damage = {13.0 * strength};
+        int[] left = {3 + count / 4}; // one ring: 3 enemies, ten rings: 5
+        double[] damage = {8.0 * strength};
         Wearer.run(player, (l, p, t) -> {
-            if (t % 2 != 0) return false;
+            if (t % 4 != 0) return false;
+            if (left[0] <= 0 || now[0] == null && t > 0) { // back to his hand
+                ring.goTo(p.getEyePosition().subtract(0.0, 0.5, 0.0));
+                return true;
+            }
+            if (now[0] == null) { // nobody is there: it hits the ground
+                Vec3 end = Fx.end(l, p, p.getEyePosition(), look, 26.0);
+                ring.goTo(end);
+                zap(l, from[0], end);
+                return false;
+            }
             LivingEntity e = now[0];
             Vec3 c = e.getBoundingBox().getCenter();
+            ring.goTo(c);
             zap(l, from[0], c);
             hit.add(e.getUUID());
             Fx.hurt(l, p, e, damage[0]);
             l.sendParticles(ParticleTypes.ELECTRIC_SPARK, c.x, c.y, c.z, 30, 0.4, 0.6, 0.4, 0.4);
             Fx.sound(l, c, SoundEvents.LIGHTNING_BOLT_IMPACT, 0.8F, 1.7F);
-            damage[0] *= 0.9;
+            damage[0] *= 0.85;
             from[0] = c;
+            left[0]--;
             LivingEntity next = null;
             for (LivingEntity other : Fx.foes(l, p, c, 9.0)) {
                 if (!hit.contains(other.getUUID()) && (next == null || other.distanceTo(e) < next.distanceTo(e))) next = other;
             }
             now[0] = next;
-            return next == null || --left[0] <= 0;
+            return false;
         });
     }
 
@@ -199,14 +246,11 @@ public final class Powers {
 
     // ------------------------------------------------------------------ 6: protection
 
-    /** Rings turn around you. They take 85% of all damage, stop arrows and hurt whoever comes too close. */
-    private static void protection(ServerLevel level, ServerPlayer player, double strength) {
-        int ticks = (int) (100 * Math.min(1.6, strength));
+    /** The ring becomes six rings that turn around you. They take 85% of all damage, stop arrows and hurt whoever comes too close. */
+    private static void protection(ServerLevel level, ServerPlayer player, double strength, int count) {
+        int ticks = RingPower.shieldTicks(count), rings = 6;
         Wearer.shield(player, ticks);
-        FlyingRing.callBack(level, player);
-        int rings = Math.max(3, RingsItem.count(RingsItem.rings(RingsItem.held(player))));
-        List<Integer> own = RingsItem.powers(RingsItem.held(player)).stream().filter(i -> i < RingPower.COUNT).toList();
-        for (int i = 0; i < rings; i++) FlyingRing.around(level, player, own.isEmpty() ? RingPower.PROTECTION.ordinal() : own.get(i % own.size()), i, rings, FlyingRing.SHIELD, ticks);
+        for (int i = 0; i < rings; i++) FlyingRing.around(level, player, RingPower.PROTECTION.ordinal(), i, rings, FlyingRing.SHIELD, ticks);
         Fx.sound(level, player.position(), SoundEvents.BEACON_ACTIVATE, 1.0F, 1.6F);
         Wearer.run(player, (l, p, t) -> {
             Vec3 c = p.getBoundingBox().getCenter();
@@ -229,31 +273,32 @@ public final class Powers {
 
     // ------------------------------------------------------------------ 7: gravity
 
-    /** Lifts everybody around the place you look at, and then slams them into the ground. */
+    /** The ring pulls everybody around the place you look at up and together, and then slams them into the ground. */
     private static void gravity(ServerLevel level, ServerPlayer player, double strength) {
         LivingEntity first = Fx.target(level, player, 18.0, 1.6);
         Vec3 c = first != null ? first.position() : Fx.end(level, player, player.getEyePosition(), player.getLookAngle(), 12.0);
-        List<LivingEntity> caught = Fx.foes(level, player, c, 6.0 + strength);
+        List<LivingEntity> caught = Fx.foes(level, player, c, 8.0 + strength);
         Fx.sound(level, c, SoundEvents.WARDEN_SONIC_CHARGE, 1.2F, 1.3F);
+        FlyingRing.cast(level, player, RingPower.GRAVITY, FlyingRing.LIFT, c, Vec3.ZERO, 38);
         Wearer.run(player, (l, p, t) -> {
-            if (t % 3 == 0 && t < 28) Fx.ring(l, c, 1.0 + t * 0.2, Fx.dust(color(RingPower.GRAVITY), 1.8F), 26);
+            if (t % 3 == 0 && t < FlyingRing.LIFT_FALL) Fx.ring(l, c, 1.0 + t * 0.2, Fx.dust(color(RingPower.GRAVITY), 1.8F), 26);
             for (LivingEntity e : caught) {
                 if (!e.isAlive() || e.level() != l) continue;
                 Vec3 m = e.getBoundingBox().getCenter();
-                if (t < 28) {
-                    if (!isHeavy(e)) Fx.push(e, new Vec3(0.0, t < 16 ? 0.42 : 0.04, 0.0));
+                if (t < FlyingRing.LIFT_FALL) {
+                    if (!isHeavy(e)) Fx.push(e, new Vec3((c.x - e.getX()) * 0.12, t < 16 ? 0.42 : 0.04, (c.z - e.getZ()) * 0.12)); // up and to the middle, below the ring
                     e.resetFallDistance();
                     if (t % 2 == 0) l.sendParticles(Fx.dust(color(RingPower.GRAVITY), 1.3F), m.x, m.y, m.z, 4, 0.4, 0.5, 0.4, 0.0);
-                } else if (t == 28) {
+                } else if (t == FlyingRing.LIFT_FALL) {
                     if (!isHeavy(e)) Fx.push(e, new Vec3(0.0, -2.4, 0.0));
-                } else if (t == 32) {
-                    Fx.hurt(l, p, e, 17.0 * strength);
+                } else if (t == FlyingRing.LIFT_HIT) {
+                    Fx.hurt(l, p, e, 26.0 * strength);
                     e.resetFallDistance();
                     l.sendParticles(ParticleTypes.EXPLOSION, m.x, m.y - e.getBbHeight() * 0.4, m.z, 2, 0.4, 0.1, 0.4, 0.0);
                 }
             }
-            if (t == 32) Fx.sound(l, c, SoundEvents.GENERIC_EXPLODE.value(), 1.2F, 0.7F);
-            return t >= 32;
+            if (t == FlyingRing.LIFT_HIT) Fx.sound(l, c, SoundEvents.GENERIC_EXPLODE.value(), 1.2F, 0.7F);
+            return t >= FlyingRing.LIFT_HIT;
         });
     }
 
@@ -263,12 +308,13 @@ public final class Powers {
     private static void life(ServerLevel level, ServerPlayer player, double strength) {
         Vec3 c = player.position();
         Fx.sound(level, c, SoundEvents.PLAYER_LEVELUP, 0.8F, 1.6F);
+        FlyingRing.cast(level, player, RingPower.LIFE, FlyingRing.HEAL, c, Vec3.ZERO, 40);
         Fx.ring(level, c, 3.0, Fx.dust(color(RingPower.LIFE), 1.8F), 40);
         Fx.ring(level, c, 8.0, Fx.dust(color(RingPower.LIFE), 1.8F), 80);
         for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, new AABB(c, c).inflate(8.0), e -> e.isAlive() && (e instanceof ServerPlayer || e.isAlliedTo(player)))) {
-            e.setHealth((float) Math.min(e.getMaxHealth(), e.getHealth() + 8.0 * strength));
-            e.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 160, 1));
-            if (e == player) e.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 600, strength > 1.5 ? 2 : 1));
+            e.setHealth((float) Math.min(e.getMaxHealth(), e.getHealth() + 5.0 * strength));
+            e.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 100, 1));
+            if (e == player) e.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 400, strength > 1.5 ? 1 : 0));
             e.clearFire();
             Vec3 m = e.getBoundingBox().getCenter();
             level.sendParticles(ParticleTypes.HEART, m.x, m.y + 0.5, m.z, 10, 0.5, 0.5, 0.5, 0.1);
@@ -277,9 +323,9 @@ public final class Powers {
 
     // ------------------------------------------------------------------ 9: space
 
-    /** You are where you look, up to 32 blocks away. */
-    private static void space(ServerLevel level, ServerPlayer player) {
-        Vec3 eye = player.getEyePosition(), look = player.getLookAngle(), end = Fx.end(level, player, eye, look, 32.0), to = null;
+    /** The ring is a door: you go in here and come out where you look, up to 64 blocks away. Enemies next to the exit are thrown away. */
+    private static void space(ServerLevel level, ServerPlayer player, double strength) {
+        Vec3 eye = player.getEyePosition(), look = player.getLookAngle(), end = Fx.end(level, player, eye, look, 64.0), to = null;
         double most = end.distanceTo(eye);
         for (double d = most; d > 1.5 && to == null; d -= 0.5) { // the last place on the way with enough room
             Vec3 at = eye.add(look.scale(d));
@@ -289,11 +335,19 @@ public final class Powers {
             }
         }
         if (to == null) return;
-        blink(level, player.getBoundingBox().getCenter());
+        Vec3 door = new Vec3(0.0, player.getBbHeight() * 0.5, 0.0), in = player.position().add(door), way = Fx.flat(look).lengthSqr() < 0.5 ? look : Fx.flat(look);
+        blink(level, in);
+        FlyingRing.cast(level, player, RingPower.SPACE, FlyingRing.GATE, in, way, 14);
         if (player.isPassenger()) player.stopRiding();
         player.teleportTo(to.x, to.y, to.z);
         player.resetFallDistance();
-        blink(level, to.add(0.0, 1.0, 0.0));
+        Vec3 out = to.add(door);
+        FlyingRing.cast(level, player, RingPower.SPACE, FlyingRing.GATE, out, way, 14);
+        blink(level, out);
+        for (LivingEntity e : Fx.foes(level, player, out, 4.0)) {
+            Fx.hurt(level, player, e, 10.0 * strength);
+            if (!isHeavy(e)) Fx.push(e, Fx.flat(e.position().subtract(to)).scale(1.1).add(0.0, 0.4, 0.0));
+        }
     }
 
     private static void blink(ServerLevel level, Vec3 c) {
@@ -309,6 +363,7 @@ public final class Powers {
         Vec3 c = player.position();
         double reach = 16.0;
         Fx.sound(level, c, SoundEvents.BEACON_POWER_SELECT, 1.4F, 0.5F);
+        FlyingRing.cast(level, player, RingPower.TIME, FlyingRing.CLOCK, c, Vec3.ZERO, 120);
         player.addEffect(new MobEffectInstance(MobEffects.SPEED, 120, 2));
         player.addEffect(new MobEffectInstance(MobEffects.HASTE, 120, 1));
         Set<UUID> slow = new HashSet<>();

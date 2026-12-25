@@ -63,10 +63,20 @@ public class RingsItem extends Item {
             tag.putInt("Rings", rings);
             tag.putInt("Selected", selected);
         });
-        List<Boolean> missing = new ArrayList<>(); // for the picture (items/rings.json): it only shows the rings you have
-        for (RingPower power : RingPower.values()) missing.add((rings & power.bit()) == 0);
-        stack.set(DataComponents.CUSTOM_MODEL_DATA, new CustomModelData(List.of(), missing, List.of(), List.of()));
+        updatePicture(stack);
         return stack;
+    }
+
+    /** For the picture (items/rings.json): which rings are missing, and the chosen one, because that is the one you see in your hand. */
+    public static void updatePicture(ItemStack stack) {
+        if (!(stack.getItem() instanceof RingsItem item) || item.single != null) return;
+        String chosen = RingPower.id(selected(stack));
+        CustomModelData old = stack.get(DataComponents.CUSTOM_MODEL_DATA);
+        if (old != null && old.strings().equals(List.of(chosen))) return;
+        int rings = rings(stack);
+        List<Boolean> missing = new ArrayList<>();
+        for (RingPower power : RingPower.values()) missing.add((rings & power.bit()) == 0);
+        stack.set(DataComponents.CUSTOM_MODEL_DATA, new CustomModelData(List.of(), missing, List.of(chosen), List.of()));
     }
 
     // ------------------------------------------------------------------ choosing a power
@@ -89,7 +99,9 @@ public class RingsItem extends Item {
     }
 
     public static void select(ItemStack stack, int index) {
-        if (powers(stack).contains(index)) CustomData.update(DataComponents.CUSTOM_DATA, stack, tag -> tag.putInt("Selected", index));
+        if (!powers(stack).contains(index)) return;
+        CustomData.update(DataComponents.CUSTOM_DATA, stack, tag -> tag.putInt("Selected", index));
+        updatePicture(stack);
     }
 
     /** The next (1) or the one before (-1). */
@@ -105,8 +117,9 @@ public class RingsItem extends Item {
     public InteractionResult use(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
         int power = selected(stack);
-        if (Cooldowns.left(player, power) > 0) return InteractionResult.FAIL;
+        if (Cooldowns.left(player, power) > 0 || !Cooldowns.canUse(player, power, level.isClientSide() ? 0 : 2)) return InteractionResult.FAIL;
         Cooldowns.start(player, power); // on both sides: the client needs it for the bar
+        Cooldowns.used(player, power, count(rings(stack)));
         if (player instanceof ServerPlayer server) Powers.use(server, power, count(rings(stack)));
         return InteractionResult.SUCCESS;
     }

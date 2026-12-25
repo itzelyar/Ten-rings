@@ -4,6 +4,7 @@ import com.tenrings.entity.FlyingRing;
 import com.tenrings.item.RingsItem;
 import com.tenrings.network.Network;
 import com.tenrings.network.RingPacket;
+import com.tenrings.power.Cooldowns;
 import com.tenrings.power.RingPower;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
@@ -52,6 +53,8 @@ final class RingsInput {
         Minecraft mc = Minecraft.getInstance();
         if (!event.isAttack() || mc.player == null || RingsItem.rings(mc.player.getMainHandItem()) == 0) return false;
         if (mc.hitResult != null && mc.hitResult.getType() == HitResult.Type.BLOCK) return false;
+        if (!Cooldowns.canThrow(mc.player, 0)) return true; // a ring is still busy
+        Cooldowns.thrown(mc.player, FlyingRing.THROW_TICKS + 3);
         Network.sendToServer(new RingPacket(RingPacket.THROW));
         return true;
     }
@@ -61,8 +64,9 @@ final class RingsInput {
         LocalPlayer player = Minecraft.getInstance().player;
         int rings = RingsItem.rings(event.getItemStack());
         if (player == null || rings == 0) return false;
+        int chosen = RingsHud.selected(event.getItemStack()); // you only see the chosen ring in your hand
         for (int i = 0; i < RingPower.COUNT; i++) {
-            if ((rings & 1 << i) != 0 && FlyingRing.isInTheAir(player, i)) return true;
+            if ((chosen == i || chosen == RingPower.ULTIMATE) && FlyingRing.isInTheAir(player, i)) return true;
         }
         return false;
     }

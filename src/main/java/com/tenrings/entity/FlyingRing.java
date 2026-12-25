@@ -32,9 +32,23 @@ import java.util.UUID;
  *  SHIELD  turns around you
  *  FEET    lies below your feet while you fly with ten rings
  *  ABOVE   turns above you, before all ten hit together
+ *
+ * And each ring does its own power:
+ *  PUNCH   flies forward and gets bigger                      (power)
+ *  HOOP    you jump through it                                (movement)
+ *  GUN     stays in front of your eyes, the fire comes out    (fire)
+ *  WAVE    falls to the ground and grows into a big circle    (ice)
+ *  ZAP     flies from enemy to enemy                          (lightning)
+ *  LIFT    pulls enemies up and falls down together with them (gravity)
+ *  HEAL    goes up and down around you                        (life)
+ *  GATE    a door in the air                                  (space)
+ *  CLOCK   lies on the ground around you                      (time)
  */
 public class FlyingRing extends ThrowableProjectile {
-    public static final int THROWN = 0, SHIELD = 1, FEET = 2, ABOVE = 3;
+    public static final int THROWN = 0, SHIELD = 1, FEET = 2, ABOVE = 3,
+            PUNCH = 10, HOOP = 11, GUN = 12, WAVE = 13, ZAP = 14, LIFT = 16, HEAL = 17, GATE = 18, CLOCK = 19;
+    /** WAVE: the ring needs so long to reach the ground. LIFT: when it falls down, and when it hits the ground. */
+    public static final int WAVE_FALL = 6, LIFT_FALL = 28, LIFT_HIT = 32;
     private static final double OUT = 9.0, BACK = 10.0, DELAY = 0.45;
     /** After so many ticks all of them are back. */
     public static final int THROW_TICKS = 24;
@@ -88,6 +102,33 @@ public class FlyingRing extends ThrowableProjectile {
         level.addFreshEntity(flying);
     }
 
+    /** This ring does its power. What x, y and z mean is different for each: see castPlace. */
+    public static FlyingRing cast(ServerLevel level, ServerPlayer owner, RingPower ring, int mode, Vec3 start, Vec3 xyz, int ticks) {
+        FlyingRing flying = make(level, owner, ring.ordinal(), mode, 0, 1);
+        flying.life = ticks;
+        flying.start = start;
+        flying.setPos(start.x, start.y, start.z);
+        flying.aim(xyz);
+        level.addFreshEntity(flying);
+        return flying;
+    }
+
+    private void aim(Vec3 xyz) {
+        this.entityData.set(DATA_X, (float) xyz.x);
+        this.entityData.set(DATA_Y, (float) xyz.y);
+        this.entityData.set(DATA_Z, (float) xyz.z);
+    }
+
+    /** ZAP: fly to this place now. */
+    public void goTo(Vec3 place) { this.aim(place.subtract(this.start)); }
+
+    private Vec3 xyz() { return new Vec3(this.entityData.get(DATA_X), this.entityData.get(DATA_Y), this.entityData.get(DATA_Z)); }
+
+    /** This one ring is back on his arm. */
+    public static void callBack(ServerLevel level, ServerPlayer owner, RingPower which) {
+        for (FlyingRing ring : level.getEntitiesOfClass(FlyingRing.class, owner.getBoundingBox().inflate(60.0), r -> r.getOwner() == owner && r.getRing() == which.ordinal())) ring.discard();
+    }
+
     /** All rings of this player are back on his arms. */
     public static void callBack(ServerLevel level, ServerPlayer owner) {
         for (FlyingRing ring : level.getEntitiesOfClass(FlyingRing.class, owner.getBoundingBox().inflate(60.0), r -> r.getOwner() == owner)) ring.discard();
@@ -110,6 +151,48 @@ public class FlyingRing extends ThrowableProjectile {
     public static Vec3 above(Entity owner) {
         double yaw = Math.toRadians(owner.getYRot());
         return owner.position().add(-Math.sin(yaw) * 3.2, 3.0, Math.cos(yaw) * 3.2);
+    }
+
+    /** Where a ring is that does its power. */
+    private Vec3 castPlace(Entity owner, int t) {
+        Vec3 v = this.xyz();
+        return switch (this.getMode()) {
+            case PUNCH -> this.start.add(v.scale(1.5 + t * 1.3));                                        // v = where he looked
+            case HOOP -> owner.getBoundingBox().getCenter().add(v.scale(1.8 - t * 0.35));                 // v = where he jumps
+            case GUN -> owner.getEyePosition().add(owner.getLookAngle().scale(1.7));
+            case WAVE -> this.start.add(0.0, t < WAVE_FALL ? 3.2 * (1.0 - t * t / (double) (WAVE_FALL * WAVE_FALL)) + 0.1 : 0.1, 0.0); // v.x = how big
+            case ZAP -> this.position().add(this.start.add(v).subtract(this.position()).scale(0.6));      // v = the next enemy
+            case LIFT -> this.start.add(0.0, t < LIFT_FALL ? 0.2 + Math.min(1.0, t / 14.0) * 6.0 : Math.max(0.1, 6.2 - (t - LIFT_FALL + 1) * 1.6), 0.0);
+            case HEAL -> owner.position().add(0.0, 1.0 - Math.cos(t * 0.32) * 0.95, 0.0);
+            case GATE -> this.start.add(v.scale(1.2 - t * 0.1));                                          // v = where he looked
+            default -> this.start.add(0.0, 0.08, 0.0);                                                    // CLOCK
+        };
+    }
+
+    /** Client: how big the ring is, from the middle to the outside. 0.375 is the normal size. */
+    public float radius(float t) {
+        return switch (this.getMode()) {
+            case PUNCH -> 1.0F + t * 0.32F;
+            case HOOP -> 1.15F;
+            case GUN -> 0.62F * Math.min(1.0F, 0.2F + t / 5.0F);
+            case WAVE -> t < WAVE_FALL ? 0.8F : Math.min(this.entityData.get(DATA_X), 1.0F + (t - WAVE_FALL) * 1.1F);
+            case ZAP -> 0.6F;
+            case LIFT -> 3.0F * Math.min(1.0F, t / 8.0F);
+            case HEAL -> 0.95F;
+            case GATE -> 1.5F * (float) Math.sin(Math.PI * Math.clamp((t + 1.0F) / 15.0F, 0.0F, 1.0F));
+            case CLOCK -> 6.0F * Math.min(1.0F, t / 8.0F);
+            default -> 0.375F;
+        };
+    }
+
+    /** Client: where the hole of the ring looks at. Null = it just turns in the air. */
+    public Vec3 hole() {
+        return switch (this.getMode()) {
+            case PUNCH, HOOP, GATE -> this.xyz();
+            case GUN -> this.getOwner() == null ? null : this.getOwner().getLookAngle();
+            case FEET, WAVE, LIFT, HEAL, CLOCK -> new Vec3(0.0, 1.0, 0.0);
+            default -> null;
+        };
     }
 
     private Vec3 placeAround(Entity owner, int time) {
@@ -158,11 +241,11 @@ public class FlyingRing extends ThrowableProjectile {
             return;
         }
         if (owner == null) return;
-        Vec3 before = this.position(), now = this.getMode() == THROWN ? this.placeThrown(owner, this.tickCount) : this.placeAround(owner, this.tickCount);
+        Vec3 before = this.position(), now = this.getMode() == THROWN ? this.placeThrown(owner, this.tickCount) : this.getMode() >= PUNCH ? this.castPlace(owner, this.tickCount) : this.placeAround(owner, this.tickCount);
         this.setPos(now.x, now.y, now.z);
         if (this.level().isClientSide()) {
             IN_THE_AIR.computeIfAbsent(owner.getId(), id -> new long[RingPower.COUNT])[this.getRing()] = this.level().getGameTime();
-            if (this.getMode() == THROWN ? now.distanceToSqr(owner.getEyePosition()) > 6.0 : this.tickCount % 3 == 0) {
+            if (this.getMode() == THROWN ? now.distanceToSqr(owner.getEyePosition()) > 6.0 : this.getMode() < PUNCH && this.tickCount % 3 == 0) {
                 this.level().addParticle(Fx.dust(RingPower.color(this.getRing()), 0.8F), now.x, now.y + 0.1, now.z, 0.0, 0.0, 0.0);
             }
             return;
@@ -182,7 +265,8 @@ public class FlyingRing extends ThrowableProjectile {
         for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, new AABB(before, now).inflate(0.7), e -> Fx.mayHurt(player, e))) {
             if (hit.contains(e.getUUID()) || e.getBoundingBox().inflate(0.65).clip(before, now).isEmpty() && !e.getBoundingBox().inflate(0.65).contains(now)) continue;
             hit.add(e.getUUID());
-            if (!Fx.hurt(level, player, e, Config.RING_DAMAGE.get())) continue;
+            int count = Math.max(1, this.entityData.get(DATA_PLACE) % 100); // the damage is for the whole throw, and each ring has its part
+            if (!Fx.hurt(level, player, e, Config.THROW_DAMAGE.get() * (1.0 + Config.THROW_BONUS.get() * (count - 1)) / count)) continue;
             Vec3 way = Fx.flat(now.subtract(before));
             if (e.getBbHeight() < 5.0F) {
                 e.setDeltaMovement(e.getDeltaMovement().add(way.x * 0.12, 0.05, way.z * 0.12));
