@@ -1,0 +1,37 @@
+package com.tenrings;
+
+import net.minecraftforge.common.ForgeConfigSpec;
+
+/** config/tenrings-common.toml */
+public final class Config {
+    private Config() {}
+
+    private static final ForgeConfigSpec.Builder B = new ForgeConfigSpec.Builder();
+
+    public static final ForgeConfigSpec.DoubleValue STONE_CHANCE = B
+            .comment("How easy it is to find Magic Stones. 1.0 = normal, 2.0 = twice as many, 0.0 = there are none")
+            .defineInRange("magicStoneChance", 1.0, 0.0, 100.0);
+    public static final ForgeConfigSpec.DoubleValue RING_DAMAGE = B
+            .comment("Left-click: damage of each ring you throw. It can hit on its way out and again on its way back")
+            .defineInRange("thrownRingDamage", 4.0, 0.0, 1000.0);
+    public static final ForgeConfigSpec.DoubleValue POWER_DAMAGE = B
+            .comment("Damage of all powers. 1.0 = normal, 2.0 = twice as much")
+            .defineInRange("powerDamageFactor", 1.0, 0.0, 100.0);
+    public static final ForgeConfigSpec.DoubleValue BONUS_PER_RING = B
+            .comment("Every other ring you have makes all powers this much stronger (0.12 = 12%, so with ten rings they are about twice as strong)")
+            .defineInRange("bonusPerRing", 0.12, 0.0, 10.0);
+    public static final ForgeConfigSpec.DoubleValue ULTIMATE_DAMAGE = B
+            .comment("Damage of the attack with all ten rings together")
+            .defineInRange("tenRingsDamage", 80.0, 0.0, 10000.0);
+    public static final ForgeConfigSpec.DoubleValue COOLDOWN = B
+            .comment("How long you wait until a power is ready again. 1.0 = normal, 0.5 = half as long")
+            .defineInRange("cooldownFactor", 1.0, 0.0, 100.0);
+    public static final ForgeConfigSpec.BooleanValue FLIGHT = B
+            .comment("true = you can fly while you hold all ten rings (press jump twice)")
+            .define("flyWithTenRings", true);
+    public static final ForgeConfigSpec.IntValue ANVIL_COST = B
+            .comment("Levels it costs to put rings together in an anvil")
+            .defineInRange("anvilLevels", 5, 0, 39);
+
+    public static final ForgeConfigSpec SPEC = B.build();
+}

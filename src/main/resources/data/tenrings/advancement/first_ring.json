@@ -1,0 +1,43 @@
+{
+  "parent": "tenrings:root",
+  "display": {
+    "icon": {
+      "id": "tenrings:ring_of_power"
+    },
+    "title": {
+      "translate": "advancement.tenrings.first_ring.title"
+    },
+    "description": {
+      "translate": "advancement.tenrings.first_ring.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "ring": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tenrings:ring_of_power",
+              "tenrings:ring_of_movement",
+              "tenrings:ring_of_fire",
+              "tenrings:ring_of_ice",
+              "tenrings:ring_of_lightning",
+              "tenrings:ring_of_protection",
+              "tenrings:ring_of_gravity",
+              "tenrings:ring_of_life",
+              "tenrings:ring_of_space",
+              "tenrings:ring_of_time"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "ring"
+    ]
+  ]
+}

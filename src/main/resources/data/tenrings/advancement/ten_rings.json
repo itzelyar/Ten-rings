@@ -1,0 +1,25 @@
+{
+  "parent": "tenrings:together",
+  "display": {
+    "icon": {
+      "id": "tenrings:rings"
+    },
+    "title": {
+      "translate": "advancement.tenrings.ten_rings.title"
+    },
+    "description": {
+      "translate": "advancement.tenrings.ten_rings.description"
+    },
+    "frame": "challenge"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

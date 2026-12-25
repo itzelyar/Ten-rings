@@ -1,0 +1,283 @@
+{
+  "model": {
+    "type": "minecraft:select",
+    "property": "minecraft:display_context",
+    "cases": [
+      {
+        "when": [
+          "firstperson_righthand",
+          "firstperson_lefthand"
+        ],
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:condition",
+              "property": "minecraft:custom_model_data",
+              "index": 0,
+              "on_true": {
+                "type": "minecraft:empty"
+              },
+              "on_false": {
+                "type": "minecraft:model",
+                "model": "tenrings:item/hand/set_power"
+              }
+            },
+            {
+              "type": "minecraft:condition",
+              "property": "minecraft:custom_model_data",
+              "index": 1,
+              "on_true": {
+                "type": "minecraft:empty"
+              },
+              "on_false": {
+                "type": "minecraft:model",
+                "model": "tenrings:item/hand/set_movement"
+              }
+            },
+            {
+              "type": "minecraft:condition",
+              "property": "minecraft:custom_model_data",
+              "index": 2,
+              "on_true": {
+                "type": "minecraft:empty"
+              },
+              "on_false": {
+                "type": "minecraft:model",
+                "model": "tenrings:item/hand/set_fire"
+              }
+            },
+            {
+              "type": "minecraft:condition",
+              "property": "minecraft:custom_model_data",
+              "index": 3,
+              "on_true": {
+                "type": "minecraft:empty"
+              },
+              "on_false": {
+                "type": "minecraft:model",
+                "model": "tenrings:item/hand/set_ice"
+              }
+            },
+            {
+              "type": "minecraft:condition",
+              "property": "minecraft:custom_model_data",
+              "index": 4,
+              "on_true": {
+                "type": "minecraft:empty"
+              },
+              "on_false": {
+                "type": "minecraft:model",
+                "model": "tenrings:item/hand/set_lightning"
+              }
+            },
+            {
+              "type": "minecraft:condition",
+              "property": "minecraft:custom_model_data",
+              "index": 5,
+              "on_true": {
+                "type": "minecraft:empty"
+              },
+              "on_false": {
+                "type": "minecraft:model",
+                "model": "tenrings:item/hand/set_protection"
+              }
+            },
+            {
+              "type": "minecraft:condition",
+              "property": "minecraft:custom_model_data",
+              "index": 6,
+              "on_true": {
+                "type": "minecraft:empty"
+              },
+              "on_false": {
+                "type": "minecraft:model",
+                "model": "tenrings:item/hand/set_gravity"
+              }
+            },
+            {
+              "type": "minecraft:condition",
+              "property": "minecraft:custom_model_data",
+              "index": 7,
+              "on_true": {
+                "type": "minecraft:empty"
+              },
+              "on_false": {
+                "type": "minecraft:model",
+                "model": "tenrings:item/hand/set_life"
+              }
+            },
+            {
+              "type": "minecraft:condition",
+              "property": "minecraft:custom_model_data",
+              "index": 8,
+              "on_true": {
+                "type": "minecraft:empty"
+              },
+              "on_false": {
+                "type": "minecraft:model",
+                "model": "tenrings:item/hand/set_space"
+              }
+            },
+            {
+              "type": "minecraft:condition",
+              "property": "minecraft:custom_model_data",
+              "index": 9,
+              "on_true": {
+                "type": "minecraft:empty"
+              },
+              "on_false": {
+                "type": "minecraft:model",
+                "model": "tenrings:item/hand/set_time"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "when": [
+          "thirdperson_righthand",
+          "thirdperson_lefthand"
+        ],
+        "model": {
+          "type": "minecraft:empty"
+        }
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:composite",
+      "models": [
+        {
+          "type": "minecraft:condition",
+          "property": "minecraft:custom_model_data",
+          "index": 0,
+          "on_true": {
+            "type": "minecraft:model",
+            "model": "tenrings:item/set/no_power"
+          },
+          "on_false": {
+            "type": "minecraft:model",
+            "model": "tenrings:item/set/power"
+          }
+        },
+        {
+          "type": "minecraft:condition",
+          "property": "minecraft:custom_model_data",
+          "index": 1,
+          "on_true": {
+            "type": "minecraft:model",
+            "model": "tenrings:item/set/no_movement"
+          },
+          "on_false": {
+            "type": "minecraft:model",
+            "model": "tenrings:item/set/movement"
+          }
+        },
+        {
+          "type": "minecraft:condition",
+          "property": "minecraft:custom_model_data",
+          "index": 2,
+          "on_true": {
+            "type": "minecraft:model",
+            "model": "tenrings:item/set/no_fire"
+          },
+          "on_false": {
+            "type": "minecraft:model",
+            "model": "tenrings:item/set/fire"
+          }
+        },
+        {
+          "type": "minecraft:condition",
+          "property": "minecraft:custom_model_data",
+          "index": 3,
+          "on_true": {
+            "type": "minecraft:model",
+            "model": "tenrings:item/set/no_ice"
+          },
+          "on_false": {
+            "type": "minecraft:model",
+            "model": "tenrings:item/set/ice"
+          }
+        },
+        {
+          "type": "minecraft:condition",
+          "property": "minecraft:custom_model_data",
+          "index": 4,
+          "on_true": {
+            "type": "minecraft:model",
+            "model": "tenrings:item/set/no_lightning"
+          },
+          "on_false": {
+            "type": "minecraft:model",
+            "model": "tenrings:item/set/lightning"
+          }
+        },
+        {
+          "type": "minecraft:condition",
+          "property": "minecraft:custom_model_data",
+          "index": 5,
+          "on_true": {
+            "type": "minecraft:model",
+            "model": "tenrings:item/set/no_protection"
+          },
+          "on_false": {
+            "type": "minecraft:model",
+            "model": "tenrings:item/set/protection"
+          }
+        },
+        {
+          "type": "minecraft:condition",
+          "property": "minecraft:custom_model_data",
+          "index": 6,
+          "on_true": {
+            "type": "minecraft:model",
+            "model": "tenrings:item/set/no_gravity"
+          },
+          "on_false": {
+            "type": "minecraft:model",
+            "model": "tenrings:item/set/gravity"
+          }
+        },
+        {
+          "type": "minecraft:condition",
+          "property": "minecraft:custom_model_data",
+          "index": 7,
+          "on_true": {
+            "type": "minecraft:model",
+            "model": "tenrings:item/set/no_life"
+          },
+          "on_false": {
+            "type": "minecraft:model",
+            "model": "tenrings:item/set/life"
+          }
+        },
+        {
+          "type": "minecraft:condition",
+          "property": "minecraft:custom_model_data",
+          "index": 8,
+          "on_true": {
+            "type": "minecraft:model",
+            "model": "tenrings:item/set/no_space"
+          },
+          "on_false": {
+            "type": "minecraft:model",
+            "model": "tenrings:item/set/space"
+          }
+        },
+        {
+          "type": "minecraft:condition",
+          "property": "minecraft:custom_model_data",
+          "index": 9,
+          "on_true": {
+            "type": "minecraft:model",
+            "model": "tenrings:item/set/no_time"
+          },
+          "on_false": {
+            "type": "minecraft:model",
+            "model": "tenrings:item/set/time"
+          }
+        }
+      ]
+    }
+  }
+}

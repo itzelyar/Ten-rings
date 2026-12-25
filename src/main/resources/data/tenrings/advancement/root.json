@@ -1,0 +1,43 @@
+{
+  "display": {
+    "icon": {
+      "id": "tenrings:magic_stone_of_space"
+    },
+    "title": {
+      "translate": "advancement.tenrings.root.title"
+    },
+    "description": {
+      "translate": "advancement.tenrings.root.description"
+    },
+    "frame": "task",
+    "background": "minecraft:gui/advancements/backgrounds/end"
+  },
+  "criteria": {
+    "stone": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tenrings:magic_stone_of_power",
+              "tenrings:magic_stone_of_movement",
+              "tenrings:magic_stone_of_fire",
+              "tenrings:magic_stone_of_ice",
+              "tenrings:magic_stone_of_lightning",
+              "tenrings:magic_stone_of_protection",
+              "tenrings:magic_stone_of_gravity",
+              "tenrings:magic_stone_of_life",
+              "tenrings:magic_stone_of_space",
+              "tenrings:magic_stone_of_time"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "stone"
+    ]
+  ]
+}

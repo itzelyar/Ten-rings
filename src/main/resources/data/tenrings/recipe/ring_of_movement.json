@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "group": "tenrings_rings",
+  "pattern": [
+    "GIG",
+    "ISI",
+    "GIG"
+  ],
+  "key": {
+    "G": "minecraft:gold_ingot",
+    "I": "minecraft:iron_ingot",
+    "S": "tenrings:magic_stone_of_movement"
+  },
+  "result": {
+    "id": "tenrings:ring_of_movement",
+    "count": 1
+  }
+}

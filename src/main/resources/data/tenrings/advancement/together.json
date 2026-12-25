@@ -1,0 +1,32 @@
+{
+  "parent": "tenrings:first_ring",
+  "display": {
+    "icon": {
+      "id": "minecraft:anvil"
+    },
+    "title": {
+      "translate": "advancement.tenrings.together.title"
+    },
+    "description": {
+      "translate": "advancement.tenrings.together.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "set": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "tenrings:rings"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "set"
+    ]
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "tenrings:item/magic_stone_of_gravity"
+  }
+}
