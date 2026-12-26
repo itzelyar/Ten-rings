@@ -32,9 +32,6 @@ public final class Config {
     public static final ForgeConfigSpec.DoubleValue COOLDOWN = B
             .comment("How long you wait until a power is ready again. 1.0 = normal, 0.5 = half as long")
             .defineInRange("cooldownFactor", 1.0, 0.0, 100.0);
-    public static final ForgeConfigSpec.IntValue ANVIL_COST = B
-            .comment("Levels it costs to put rings together in an anvil")
-            .defineInRange("anvilLevels", 5, 0, 39);
 
     public static final ForgeConfigSpec SPEC = B.build();
 }

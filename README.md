@@ -6,7 +6,7 @@ A Minecraft **Forge 26.2** mod: find ten Magic Stones, craft ten rings, and put 
 
 1. **Find a Ring Shrine.** There are ten in the world, one for each stone, all in an area of 2000 x 2000 blocks around the spawn, so never more than 1000 blocks away in each direction. A huge ring in the air shows you where it is. The stone is always in the chest.
 2. **Craft its ring.** Gold ingots in the corners, iron ingots on the sides, the Magic Stone in the middle.
-3. **Put rings together in an anvil**: ring + ring = 2 rings, and so on up to all ten. Every ring keeps its power.
+3. **Put rings together in an anvil, for free**: ring + ring = 2 rings, and so on up to all ten. Every ring keeps its power.
 
 | Ring | Power |
 |---|---|
