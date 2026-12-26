@@ -8,7 +8,7 @@ plugins {
     id 'net.minecraftforge.gradle' version '[7.0.17,8)'
 }
 
-version = '1.4.0'
+version = '1.4.1'
 group = 'com.tenrings'
 base.archivesName = 'ten-rings-26.2'
 

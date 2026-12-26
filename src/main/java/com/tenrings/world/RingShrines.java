@@ -23,7 +23,7 @@ import java.util.List;
 import java.util.Random;
 
 /**
- * The ten Ring Shrines of a world, one for each Magic Stone, all of them in an area of 1000 x 1000 blocks around the spawn.
+ * The ten Ring Shrines of a world, one for each Magic Stone, all of them in an area of 2000 x 2000 blocks around the spawn.
  * There are no other Magic Stones, so there is only one of every ring.
  *
  * The world decides where they are, and each one is built when a player comes near for the first time.
@@ -82,6 +82,7 @@ public final class RingShrines extends SavedData {
     public static RingShrines get(ServerLevel overworld) {
         RingShrines shrines = overworld.getDataStorage().computeIfAbsent(TYPE);
         if (shrines.shrines.isEmpty()) shrines.choose(overworld);
+        else if (shrines.area != Config.SHRINE_AREA.get()) shrines.resize(overworld);
         return shrines;
     }
 
@@ -101,6 +102,17 @@ public final class RingShrines extends SavedData {
             Shrine shrine = new Shrine(power, fields.get(power.ordinal()));
             this.move(level, shrine);
             this.shrines.add(shrine);
+        }
+        this.setDirty();
+    }
+
+    /** The area in the config is another one now (version 1.4.0 had 1000 x 1000). Only shrines that nobody has seen yet get a new place. */
+    private void resize(ServerLevel level) {
+        this.area = Config.SHRINE_AREA.get();
+        for (Shrine shrine : this.shrines) {
+            if (shrine.built) continue;
+            shrine.attempt = 0;
+            this.move(level, shrine);
         }
         this.setDirty();
     }

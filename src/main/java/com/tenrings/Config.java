@@ -12,8 +12,8 @@ public final class Config {
             .comment("true = there are ten Ring Shrines around the spawn, one for each Magic Stone")
             .define("ringShrines", true);
     public static final ForgeConfigSpec.IntValue SHRINE_AREA = B
-            .comment("How big the area with the ten Ring Shrines is (1000 = 1000 x 1000 blocks around the spawn). Only for worlds that don't have them yet")
-            .defineInRange("ringShrineArea", 1000, 300, 100000);
+            .comment("How big the area with the ten Ring Shrines is (2000 = 2000 x 2000 blocks around the spawn, so never more than 1000 blocks away). Shrines that are already built stay where they are")
+            .defineInRange("ringShrineAreaSize", 2000, 300, 100000);
     public static final ForgeConfigSpec.DoubleValue THROW_DAMAGE = B
             .comment("Left-click: damage of the whole throw with one ring. It can hit on its way out and again on its way back")
             .defineInRange("throwDamage", 4.0, 0.0, 1000.0);
