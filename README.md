@@ -4,24 +4,26 @@ A Minecraft **Forge 26.2** mod: find ten Magic Stones, craft ten rings, and put 
 
 ## How it works
 
-1. **Find a Magic Stone** in a chest. Every stone has its own place.
+1. **Find a Ring Shrine.** There are ten in the world, one for each stone, all in an area of 1000 x 1000 blocks around the spawn. A huge ring in the air shows you where it is. The stone is always in the chest.
 2. **Craft its ring.** Gold ingots in the corners, iron ingots on the sides, the Magic Stone in the middle.
 3. **Put rings together in an anvil**: ring + ring = 2 rings, and so on up to all ten. Every ring keeps its power.
 
-| Ring | Power | Where the stone is |
-|---|---|---|
-| Power | A punch wave that throws everybody away | Bastions |
-| Movement | Dash that hits enemies, sneak + right-click = super high jump, no fall damage | Trial chamber vaults |
-| Fire | A beam of fire for 2 seconds | Nether fortresses |
-| Ice | Freezes everybody around you, then the ice breaks | Igloos (room below), snowy villages |
-| Lightning | Jumps from enemy to enemy | Pillager outposts |
-| Protection | Rings turn around you: 85% less damage, stops arrows | Strongholds |
-| Gravity | Lifts enemies up and slams them down, no fall damage | End cities |
-| Life | Heals you, your friends and your pets | Jungle temples, woodland mansions |
-| Space | A door to where you look, up to 64 blocks away | Ruined portals |
-| Time | Everybody is slow, only you are fast | Ancient cities |
+| Ring | Power |
+|---|---|
+| Power | A punch wave that throws everybody away |
+| Movement | Dash that hits enemies, sneak + right-click = super high jump, no fall damage |
+| Fire | A beam of fire for 2 seconds |
+| Ice | Freezes everybody around you, then the ice breaks |
+| Lightning | Jumps from enemy to enemy |
+| Protection | Rings turn around you: 85% less damage, stops arrows |
+| Gravity | Lifts enemies up and slams them down, no fall damage |
+| Life | Heals you, your friends and your pets |
+| Space | A door to where you look, up to 64 blocks away |
+| Time | Everybody is slow, only you are fast |
 
-All other chests have a tiny chance (2%) for any of the ten stones. Stones are only in chests that nobody has opened yet.
+There are no other Magic Stones, so there is **only one of every ring**. They never disappear when they lie on the ground, and lava can't burn them.
+
+The shrines also appear in worlds you already have, but never where somebody has lived. With cheats, `/tenrings` shows where all ten are.
 
 ## Controls
 

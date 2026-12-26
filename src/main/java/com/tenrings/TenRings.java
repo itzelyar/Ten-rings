@@ -1,15 +1,15 @@
 package com.tenrings;
 
 import com.mojang.logging.LogUtils;
-import com.mojang.serialization.MapCodec;
 import com.tenrings.entity.FlyingRing;
 import com.tenrings.item.MagicStoneItem;
 import com.tenrings.item.RingAnvil;
 import com.tenrings.item.RingsItem;
-import com.tenrings.item.StoneLootModifier;
 import com.tenrings.network.Network;
 import com.tenrings.power.RingPower;
 import com.tenrings.power.Wearer;
+import com.tenrings.world.RingShrines;
+import com.tenrings.world.ShrineCommand;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.EntityType;
@@ -17,8 +17,8 @@ import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Rarity;
-import net.minecraftforge.common.loot.IGlobalLootModifier;
 import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
+import net.minecraftforge.event.RegisterCommandsEvent;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent;
@@ -43,11 +43,8 @@ public final class TenRings {
 
     public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, MODID);
     public static final DeferredRegister<EntityType<?>> ENTITIES = DeferredRegister.create(ForgeRegistries.ENTITY_TYPES, MODID);
-    public static final DeferredRegister<MapCodec<? extends IGlobalLootModifier>> LOOT_MODIFIERS =
-            DeferredRegister.create(ForgeRegistries.Keys.GLOBAL_LOOT_MODIFIER_SERIALIZERS, MODID);
-    static { LOOT_MODIFIERS.register("magic_stones", () -> StoneLootModifier.CODEC); }
 
-    /** You find them in chests. */
+    /** You find them in the ten Ring Shrines, one in each. */
     public static final Map<RingPower, RegistryObject<Item>> STONES = new EnumMap<>(RingPower.class);
     /** One ring with one power. */
     public static final Map<RingPower, RegistryObject<Item>> RINGS = new EnumMap<>(RingPower.class);
@@ -79,19 +76,21 @@ public final class TenRings {
         var modBusGroup = context.getModBusGroup();
         ITEMS.register(modBusGroup);
         ENTITIES.register(modBusGroup);
-        LOOT_MODIFIERS.register(modBusGroup);
         context.registerConfig(ModConfig.Type.COMMON, Config.SPEC);
 
         FMLCommonSetupEvent.getBus(modBusGroup).addListener(event -> Network.init());
         BuildCreativeModeTabContentsEvent.BUS.addListener(TenRings::addCreative);
         TickEvent.PlayerTickEvent.Post.BUS.addListener(event -> {
-            if (event.player() instanceof ServerPlayer player) Wearer.tick(player);
+            if (!(event.player() instanceof ServerPlayer player)) return;
+            Wearer.tick(player);
+            if (player.tickCount % 20 == 0 && RingShrines.isRightWorld(player.level())) RingShrines.tick(player.level(), player);
         });
         LivingHurtEvent.BUS.addListener((Consumer<LivingHurtEvent>) Wearer::onHurt);
         PlayerEvent.PlayerLoggedOutEvent.BUS.addListener(event -> {
             if (event.getEntity() instanceof ServerPlayer player) Wearer.forget(player);
         });
         RingAnvil.register();
+        RegisterCommandsEvent.BUS.addListener(ShrineCommand::register);
     }
 
     public static Identifier id(String path) {

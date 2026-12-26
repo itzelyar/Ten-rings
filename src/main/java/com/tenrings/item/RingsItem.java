@@ -131,6 +131,10 @@ public class RingsItem extends Item {
         return count == RingPower.COUNT ? Component.translatable("item.tenrings.rings") : Component.translatable("item.tenrings.rings.count", count);
     }
 
+    /** There is only one in the whole world, so it never disappears when it lies on the ground. */
+    @Override
+    public int getEntityLifespan(ItemStack stack, Level level) { return Integer.MAX_VALUE; }
+
     @Override
     public void appendHoverText(ItemStack stack, Item.TooltipContext context, TooltipDisplay display, Consumer<Component> tooltip, TooltipFlag flag) {
         tooltip.accept(Component.translatable("tooltip.tenrings.use").withStyle(s -> s.withColor(0xAAAAAA)));

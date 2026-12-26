@@ -8,9 +8,12 @@ public final class Config {
 
     private static final ForgeConfigSpec.Builder B = new ForgeConfigSpec.Builder();
 
-    public static final ForgeConfigSpec.DoubleValue STONE_CHANCE = B
-            .comment("How easy it is to find Magic Stones. 1.0 = normal, 2.0 = twice as many, 0.0 = there are none")
-            .defineInRange("magicStoneChance", 1.0, 0.0, 100.0);
+    public static final ForgeConfigSpec.BooleanValue SHRINES = B
+            .comment("true = there are ten Ring Shrines around the spawn, one for each Magic Stone")
+            .define("ringShrines", true);
+    public static final ForgeConfigSpec.IntValue SHRINE_AREA = B
+            .comment("How big the area with the ten Ring Shrines is (1000 = 1000 x 1000 blocks around the spawn). Only for worlds that don't have them yet")
+            .defineInRange("ringShrineArea", 1000, 300, 100000);
     public static final ForgeConfigSpec.DoubleValue THROW_DAMAGE = B
             .comment("Left-click: damage of the whole throw with one ring. It can hit on its way out and again on its way back")
             .defineInRange("throwDamage", 4.0, 0.0, 1000.0);
