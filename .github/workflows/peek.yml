@@ -1,0 +1,23 @@
+name: Peek
+on:
+  push:
+    branches: [peek]
+jobs:
+  peek:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: '25'}
+      - uses: gradle/actions/setup-gradle@v4
+        with: {gradle-version: '9.5.0'}
+      - run: gradle build
+      - run: |
+          J=$(find ~/.gradle . -name "*.jar" -size +5M | while read f; do unzip -l "$f" 2>/dev/null | grep -q "net/minecraft/world/item/ShieldItem.class" && echo "$f"; done | head -1)
+          echo "=== START"
+          javap -p -cp "$J" net.minecraft.client.renderer.ItemInHandRenderer | grep "("
+          javap -p -cp "$J" net.minecraft.client.renderer.entity.EntityRenderDispatcher | grep "("
+          m() { echo "=== $1 $2"; javap -p -c -constants -cp "$J" "$1" | awk -v r="$2" '/^  [a-z].*\(/{on=($0 ~ "[ .](" r ")\\(")} /^$/{on=0} on' | grep -vE ": (dup|pop|nop)" ; }
+          m net.minecraft.client.renderer.ItemInHandRenderer 'submitPlayerArm|renderPlayerArm'
+          m net.minecraft.client.renderer.entity.player.AvatarRenderer 'renderHand'
+          echo "=== END"
