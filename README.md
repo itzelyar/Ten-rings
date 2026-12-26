@@ -32,7 +32,7 @@ All other chests have a tiny chance (2%) for any of the ten stones. Stones are o
 
 You can't throw your rings while one of them is using its power, and you can't use a power while they are thrown.
 
-In your hand you see the ring you have chosen. You see all of your rings on your arms while you hold them (press F5). Every ring makes all other powers 12% stronger.
+You see your own arm with the ring you have chosen on it. You see all of your rings on your arms while you hold them (press F5). Every ring makes all other powers 12% stronger.
 
 Damage, chances and more: `config/tenrings-common.toml`.
 

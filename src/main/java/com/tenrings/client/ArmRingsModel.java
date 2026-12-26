@@ -18,6 +18,9 @@ public class ArmRingsModel extends EntityModel<ArmRingsModel.State> {
     public static final ModelLayerLocation LAYER = new ModelLayerLocation(TenRings.id("arm_rings"), "main");
     public static final ModelLayerLocation SLIM = new ModelLayerLocation(TenRings.id("arm_rings_slim"), "main");
 
+    /** From one ring to the next one. */
+    static final float GAP = 1.9F;
+
     public static class State extends EntityRenderState {
         /** One bit for each ring that is on this arm right now. */
         public int rings;
@@ -39,7 +42,7 @@ public class ArmRingsModel extends EntityModel<ArmRingsModel.State> {
         PartDefinition root = mesh.getRoot();
         for (int i = 0; i < RingPower.COUNT; i++) {
             boolean right = i % 2 == 0;
-            float x = right ? 1.0F - arm : -1.0F, y = 8.2F - i / 2 * 1.9F; // the first one is next to the hand
+            float x = right ? 1.0F - arm : -1.0F, y = 8.2F - i / 2 * GAP; // the first one is next to the hand
             root.addOrReplaceChild("ring" + i, CubeListBuilder.create().texOffs(0, i * 6).addBox(x, y, -2.0F, arm, 1.0F, 4.0F, new CubeDeformation(0.7F, 0.1F, 0.7F)), PartPose.ZERO);
         }
         return LayerDefinition.create(mesh, 32, 64);

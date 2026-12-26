@@ -48,12 +48,17 @@ public class ArmRingsLayer extends RenderLayer<AvatarRenderState, PlayerModel> {
 
     private void arm(PoseStack poseStack, SubmitNodeCollector collector, int light, AvatarRenderState state, ModelPart arm, int rings) {
         if (rings == 0) return;
-        ArmRingsModel.State own = new ArmRingsModel.State();
-        own.rings = rings;
         poseStack.pushPose();
         arm.translateAndRotate(poseStack);
-        collector.submitModel(this.model, own, poseStack, RenderTypes.entityTranslucent(TEXTURE), light, OverlayTexture.NO_OVERLAY, state.outlineColor, null);
-        collector.order(1).submitModel(this.model, own, poseStack, RenderTypes.eyes(GLOW), LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, state.outlineColor, null);
+        draw(this.model, rings, poseStack, collector, light, state.outlineColor);
         poseStack.popPose();
+    }
+
+    /** rings = one bit for each ring. The place has to be the arm already. */
+    static void draw(ArmRingsModel model, int rings, PoseStack poseStack, SubmitNodeCollector collector, int light, int outline) {
+        ArmRingsModel.State own = new ArmRingsModel.State();
+        own.rings = rings;
+        collector.submitModel(model, own, poseStack, RenderTypes.entityTranslucent(TEXTURE), light, OverlayTexture.NO_OVERLAY, outline, null);
+        collector.order(1).submitModel(model, own, poseStack, RenderTypes.eyes(GLOW), LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, outline, null);
     }
 }

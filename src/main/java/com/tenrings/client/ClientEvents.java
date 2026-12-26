@@ -30,6 +30,7 @@ public final class ClientEvents {
     /** Puts the rings on the arms of the normal and of the slim player model. */
     @SubscribeEvent
     public static void onAddLayers(EntityRenderersEvent.AddLayers event) {
+        FirstPersonArm.setModels(new ArmRingsModel(event.getEntityModels().bakeLayer(ArmRingsModel.LAYER)), new ArmRingsModel(event.getEntityModels().bakeLayer(ArmRingsModel.SLIM)));
         for (PlayerModelType type : event.getModelTypes()) {
             AvatarRenderer<AbstractClientPlayer> renderer = event.getPlayerRenderer(type);
             if (renderer == null) continue;

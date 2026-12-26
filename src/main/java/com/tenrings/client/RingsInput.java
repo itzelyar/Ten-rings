@@ -28,7 +28,7 @@ final class RingsInput {
         registered = true;
         InputEvent.MouseScrollingEvent.BUS.addListener((Predicate<InputEvent.MouseScrollingEvent>) RingsInput::onScroll);
         InputEvent.InteractionKeyMappingTriggered.BUS.addListener((Predicate<InputEvent.InteractionKeyMappingTriggered>) RingsInput::onClick);
-        RenderHandEvent.BUS.addListener((Predicate<RenderHandEvent>) RingsInput::isHandEmpty);
+        RenderHandEvent.BUS.addListener((Predicate<RenderHandEvent>) FirstPersonArm::onRenderHand);
     }
 
     /** True = the hotbar doesn't scroll. */
@@ -57,17 +57,5 @@ final class RingsInput {
         Cooldowns.thrown(mc.player, FlyingRing.THROW_TICKS + 3);
         Network.sendToServer(new RingPacket(RingPacket.THROW));
         return true;
-    }
-
-    /** True = nothing is drawn in your hand: the rings are in the air right now. */
-    private static boolean isHandEmpty(RenderHandEvent event) {
-        LocalPlayer player = Minecraft.getInstance().player;
-        int rings = RingsItem.rings(event.getItemStack());
-        if (player == null || rings == 0) return false;
-        int chosen = RingsHud.selected(event.getItemStack()); // you only see the chosen ring in your hand
-        for (int i = 0; i < RingPower.COUNT; i++) {
-            if ((chosen == i || chosen == RingPower.ULTIMATE) && FlyingRing.isInTheAir(player, i)) return true;
-        }
-        return false;
     }
 }
