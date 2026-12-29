@@ -1,0 +1,378 @@
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by net.minecraftforge.unsafe.UnsafeHacks (file:/home/runner/work/Ten-rings/Ten-rings/srv/libraries/net/minecraftforge/unsafe/0.9.2/unsafe-0.9.2.jar)
+WARNING: Please consider reporting this to the maintainers of class net.minecraftforge.unsafe.UnsafeHacks
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by com.sun.jna.Native in module com.sun.jna (jar:file:///home/runner/work/Ten-rings/Ten-rings/srv/libraries/net/java/dev/jna/jna/5.17.0/jna-5.17.0.jar!/)
+WARNING: Use --enable-native-access=com.sun.jna to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+2026-12-29T08:15:34.232128069Z main WARN Advanced terminal features are not available in this environment
+[08:15:34] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forge_server, nogui]
+[08:15:34] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: JVM identified as Eclipse Adoptium OpenJDK 64-Bit Server VM 25.0.5.1+2-LTS
+[08:15:34] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher 10.2.6 starting: java version 25.0.5.1 by Eclipse Adoptium; OS Linux arch amd64 version 7.0.0-1024-azure
+[08:15:34] [main/WARN] [ne.mi.fm.lo.FMLConfig/CORE]: Configuration file /home/runner/work/Ten-rings/Ten-rings/srv/config/fml.toml is not correct. Correcting
+[08:15:34] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowSkipGLVersions] was corrected from null to []
+[08:15:34] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowLogHelpMessage] was corrected from null to true
+[08:15:34] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowSquir] was corrected from null to false
+[08:15:34] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowShowCPU] was corrected from null to false
+[08:15:34] [main/INFO] [ne.mi.fm.lo.ImmediateWindowHandler/]: ImmediateWindowProvider not loading because launch target is forge_server
+[08:15:34] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.7 Source=jar:file:///home/runner/work/Ten-rings/Ten-rings/srv/libraries/org/spongepowered/mixin/0.8.7/mixin-0.8.7.jar!/ Service=ModLauncher Env=SERVER
+[08:15:35] [main/INFO] [ne.mi.fm.lo.mo.JarInJarDependencyLocator/]: No dependencies to load found. Skipping!
+[08:15:35] [main/INFO] [cp.mo.mo.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forge_server' with arguments [nogui]
+[08:15:41] [modloading-worker-0/INFO] [ne.mi.co.ForgeMod/FORGEMOD]: Forge mod loading, version 65.1.10, for MC 26.2 with MCP 20260616.103818
+[08:15:41] [modloading-worker-0/INFO] [ne.mi.co.MinecraftForge/FORGE]: MinecraftForge v65.1.10 Initialized
+[08:15:41] [modloading-worker-0/INFO] [ne.mi.co.ForgeMod/FORGEMOD]: Opening jdk.naming.dns/com.sun.jndi.dns to java.naming
+[08:15:41] [main/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Configuration file /home/runner/work/Ten-rings/Ten-rings/srv/config/tenrings-common.toml is not correct. Correcting
+[08:15:41] [main/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key ringShrines was corrected from null to its default, true. 
+[08:15:41] [main/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key ringShrineAreaSize was corrected from null to its default, 2000. 
+[08:15:41] [main/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key returnDistance was corrected from null to its default, 15.0. 
+[08:15:41] [main/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key throwDamage was corrected from null to its default, 4.0. 
+[08:15:41] [main/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key throwBonusPerRing was corrected from null to its default, 0.2. 
+[08:15:41] [main/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key powerDamageFactor was corrected from null to its default, 1.0. 
+[08:15:41] [main/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key bonusPerRing was corrected from null to its default, 0.12. 
+[08:15:41] [main/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key tenRingsDamage was corrected from null to its default, 80.0. 
+[08:15:41] [main/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key cooldownFactor was corrected from null to its default, 1.0. 
+[08:15:41] [main/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Configuration file /home/runner/work/Ten-rings/Ten-rings/srv/config/forge-common.toml is not correct. Correcting
+[08:15:41] [main/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key general was corrected from null to its default, SynchronizedConfig{DataHolder:{}}. 
+[08:15:41] [main/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key general.logLegacyTagWarnings was corrected from null to its default, OFF. 
+[08:15:41] [main/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key general.channelListLimit was corrected from null to its default, 1024. 
+[08:15:41] [Forge Version Check/INFO] [ne.mi.fm.VersionChecker/]: [forge] Starting version check at https://files.minecraftforge.net/net/minecraftforge/forge/promotions_slim.json
+[08:15:41] [Forge Version Check/INFO] [ne.mi.fm.VersionChecker/]: [forge] Found status: UP_TO_DATE Current: 65.1.10 Target: null
+[08:15:42] [main/INFO] [mojang/YggdrasilAuthenticationService]: Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, profilesHost=https://api.mojang.com, name=PROD]
+[08:15:43] [Worker-Main-3/INFO] [minecraft/Main]: No existing world data, creating new world
+[08:15:44] [main/INFO] [minecraft/RecipeManager]: Loaded 1595 recipes
+[08:15:44] [main/INFO] [minecraft/AdvancementTree]: Loaded 1702 advancements
+[08:15:44] [Server thread/INFO] [minecraft/DedicatedServer]: Starting minecraft server version 26.2
+[08:15:44] [Server thread/INFO] [minecraft/DedicatedServer]: Loading properties
+[08:15:44] [Server thread/INFO] [minecraft/DedicatedServer]: Default game type: SURVIVAL
+[08:15:44] [Server thread/INFO] [minecraft/MinecraftServer]: Generating keypair
+[08:15:44] [Server thread/INFO] [minecraft/DedicatedServer]: Starting Minecraft server on *:25565
+2026-12-29T08:15:44.486873913Z Server thread ERROR An exception occurred processing Appender DebugFile
+org.apache.logging.log4j.core.appender.AppenderLoggingException: java.lang.NoClassDefFoundError: Could not initialize class io.netty.channel.kqueue.Native
+	at SECURE-BOOTSTRAP/org.apache.logging.log4j.core@2.26.0/org.apache.logging.log4j.core.config.AppenderControl.tryCallAppender(AppenderControl.java:164)
+	at SECURE-BOOTSTRAP/org.apache.logging.log4j.core@2.26.0/org.apache.logging.log4j.core.config.AppenderControl.callAppender0(AppenderControl.java:133)
+	at SECURE-BOOTSTRAP/org.apache.logging.log4j.core@2.26.0/org.apache.logging.log4j.core.config.AppenderControl.callAppenderPreventRecursion(AppenderControl.java:124)
+	at SECURE-BOOTSTRAP/org.apache.logging.log4j.core@2.26.0/org.apache.logging.log4j.core.config.AppenderControl.callAppender(AppenderControl.java:88)
+	at SECURE-BOOTSTRAP/org.apache.logging.log4j.core@2.26.0/org.apache.logging.log4j.core.config.LoggerConfig.callAppenders(LoggerConfig.java:807)
+	at SECURE-BOOTSTRAP/org.apache.logging.log4j.core@2.26.0/org.apache.logging.log4j.core.config.LoggerConfig.processLogEvent(LoggerConfig.java:765)
+	at SECURE-BOOTSTRAP/org.apache.logging.log4j.core@2.26.0/org.apache.logging.log4j.core.config.LoggerConfig.log(LoggerConfig.java:741)
+	at SECURE-BOOTSTRAP/org.apache.logging.log4j.core@2.26.0/org.apache.logging.log4j.core.config.LoggerConfig.log(LoggerConfig.java:650)
+	at SECURE-BOOTSTRAP/org.apache.logging.log4j.core@2.26.0/org.apache.logging.log4j.core.config.AwaitCompletionReliabilityStrategy.log(AwaitCompletionReliabilityStrategy.java:67)
+	at SECURE-BOOTSTRAP/org.apache.logging.log4j.core@2.26.0/org.apache.logging.log4j.core.Logger.logMessage(Logger.java:173)
+	at SECURE-BOOTSTRAP/org.apache.logging.log4j.slf4j2.impl@2.26.0/org.apache.logging.slf4j.Log4jLogger.log(Log4jLogger.java:374)
+	at SECURE-BOOTSTRAP/io.netty.common@4.2.15.Final/io.netty.util.internal.logging.LocationAwareSlf4JLogger.log(LocationAwareSlf4JLogger.java:46)
+	at SECURE-BOOTSTRAP/io.netty.common@4.2.15.Final/io.netty.util.internal.logging.LocationAwareSlf4JLogger.debug(LocationAwareSlf4JLogger.java:129)
+	at SECURE-BOOTSTRAP/io.netty.transport.classes.kqueue@4.2.15.Final/io.netty.channel.kqueue.KQueue.<clinit>(KQueue.java:54)
+	at TRANSFORMER/minecraft@26.2/net.minecraft.server.network.EventLoopGroupHolder.remote(EventLoopGroupHolder.java:59)
+	at TRANSFORMER/minecraft@26.2/net.minecraft.server.network.ServerConnectionListener.startTcpServerListener(ServerConnectionListener.java:60)
+	at TRANSFORMER/minecraft@26.2/net.minecraft.server.dedicated.DedicatedServer.initServer(DedicatedServer.java:217)
+	at TRANSFORMER/minecraft@26.2/net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:728)
+	at TRANSFORMER/minecraft@26.2/net.minecraft.server.MinecraftServer.lambda$spin$0(MinecraftServer.java:299)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+Caused by: java.lang.NoClassDefFoundError: Could not initialize class io.netty.channel.kqueue.Native
+	at java.base/java.lang.Class.forName0(Native Method)
+	at java.base/java.lang.Class.forName(Class.java:547)
+	at SECURE-BOOTSTRAP/org.apache.logging.log4j@2.26.0/org.apache.logging.log4j.util.LoaderUtil.loadClass(LoaderUtil.java:212)
+	at SECURE-BOOTSTRAP/org.apache.logging.log4j.core@2.26.0/org.apache.logging.log4j.core.pattern.ThrowableExtendedStackTraceRenderer.lambda$static$1(ThrowableExtendedStackTraceRenderer.java:196)
+	at SECURE-BOOTSTRAP/org.apache.logging.log4j.core@2.26.0/org.apache.logging.log4j.core.pattern.ThrowableExtendedStackTraceRenderer$ExtendedContext.loadClass(ThrowableExtendedStackTraceRenderer.java:180)
+	at SECURE-BOOTSTRAP/org.apache.logging.log4j.core@2.26.0/org.apache.logging.log4j.core.pattern.ThrowableExtendedStackTraceRenderer$ExtendedContext.createClassResourceInfoByName(ThrowableExtendedStackTraceRenderer.java:166)
+	at SECURE-BOOTSTRAP/org.apache.logging.log4j.core@2.26.0/org.apache.logging.log4j.core.pattern.ThrowableExtendedStackTraceRenderer$ExtendedContext.ofThrowable(ThrowableExtendedStackTraceRenderer.java:96)
+	at SECURE-BOOTSTRAP/org.apache.logging.log4j.core@2.26.0/org.apache.logging.log4j.core.pattern.ThrowableExtendedStackTraceRenderer$ExtendedContext.access$000(ThrowableExtendedStackTraceRenderer.java:81)
+	at SECURE-BOOTSTRAP/org.apache.logging.log4j.core@2.26.0/org.apache.logging.log4j.core.pattern.ThrowableExtendedStackTraceRenderer.createContext(ThrowableExtendedStackTraceRenderer.java:43)
+	at SECURE-BOOTSTRAP/org.apache.logging.log4j.core@2.26.0/org.apache.logging.log4j.core.pattern.ThrowableExtendedStackTraceRenderer.createContext(ThrowableExtendedStackTraceRenderer.java:34)
+	at SECURE-BOOTSTRAP/org.apache.logging.log4j.core@2.26.0/org.apache.logging.log4j.core.pattern.ThrowableStackTraceRenderer.renderThrowable(ThrowableStackTraceRenderer.java:55)
+	at SECURE-BOOTSTRAP/org.apache.logging.log4j.core@2.26.0/org.apache.logging.log4j.core.pattern.ThrowablePatternConverter.format(ThrowablePatternConverter.java:130)
+	at SECURE-BOOTSTRAP/org.apache.logging.log4j.core@2.26.0/org.apache.logging.log4j.core.layout.PatternLayout$NoFormatPatternSerializer.toSerializable(PatternLayout.java:354)
+	at SECURE-BOOTSTRAP/org.apache.logging.log4j.core@2.26.0/org.apache.logging.log4j.core.layout.PatternLayout.toText(PatternLayout.java:251)
+	at SECURE-BOOTSTRAP/org.apache.logging.log4j.core@2.26.0/org.apache.logging.log4j.core.layout.PatternLayout.encode(PatternLayout.java:237)
+	at SECURE-BOOTSTRAP/org.apache.logging.log4j.core@2.26.0/org.apache.logging.log4j.core.layout.PatternLayout.encode(PatternLayout.java:57)
+	at SECURE-BOOTSTRAP/org.apache.logging.log4j.core@2.26.0/org.apache.logging.log4j.core.appender.AbstractOutputStreamAppender.directEncodeEvent(AbstractOutputStreamAppender.java:227)
+	at SECURE-BOOTSTRAP/org.apache.logging.log4j.core@2.26.0/org.apache.logging.log4j.core.appender.AbstractOutputStreamAppender.tryAppend(AbstractOutputStreamAppender.java:220)
+	at SECURE-BOOTSTRAP/org.apache.logging.log4j.core@2.26.0/org.apache.logging.log4j.core.appender.AbstractOutputStreamAppender.append(AbstractOutputStreamAppender.java:211)
+	at SECURE-BOOTSTRAP/org.apache.logging.log4j.core@2.26.0/org.apache.logging.log4j.core.appender.RollingRandomAccessFileAppender.append(RollingRandomAccessFileAppender.java:395)
+	at SECURE-BOOTSTRAP/org.apache.logging.log4j.core@2.26.0/org.apache.logging.log4j.core.config.AppenderControl.tryCallAppender(AppenderControl.java:160)
+	... 19 more
+Caused by: java.lang.ExceptionInInitializerError: Exception java.lang.IllegalStateException: Only supported on OSX/BSD [in thread "Server thread"]
+	at SECURE-BOOTSTRAP/io.netty.transport.classes.kqueue@4.2.15.Final/io.netty.channel.kqueue.Native.loadNativeLibrary(Native.java:159)
+	at SECURE-BOOTSTRAP/io.netty.transport.classes.kqueue@4.2.15.Final/io.netty.channel.kqueue.Native.<clinit>(Native.java:76)
+	at SECURE-BOOTSTRAP/io.netty.transport.classes.kqueue@4.2.15.Final/io.netty.channel.kqueue.KQueue.<clinit>(KQueue.java:38)
+	... 6 more
+
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::loadLibrary has been called by io.netty.util.internal.NativeLibraryUtil in module io.netty.common (jar:file:///home/runner/work/Ten-rings/Ten-rings/srv/libraries/io/netty/netty-common/4.2.15.Final/netty-common-4.2.15.Final.jar!/)
+WARNING: Use --enable-native-access=io.netty.common to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+[08:15:44] [Server thread/WARN] [minecraft/DedicatedServer]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[08:15:44] [Server thread/WARN] [minecraft/DedicatedServer]: The server will make no attempt to authenticate usernames. Beware.
+[08:15:44] [Server thread/WARN] [minecraft/DedicatedServer]: While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[08:15:44] [Server thread/WARN] [minecraft/DedicatedServer]: To change this, set "online-mode" to "true" in the server.properties file.
+[08:15:44] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Configuration file ./world/serverconfig/forge-server.toml is not correct. Correcting
+[08:15:44] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server was corrected from null to its default, SynchronizedConfig{DataHolder:{}}. 
+[08:15:44] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.removeErroringBlockEntities was corrected from null to its default, false. 
+[08:15:44] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.removeErroringEntities was corrected from null to its default, false. 
+[08:15:44] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.fullBoundingBoxLadders was corrected from null to its default, false. 
+[08:15:44] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.permissionHandler was corrected from null to its default, forge:default_handler. 
+[08:15:44] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.advertiseDedicatedServerToLan was corrected from null to its default, true. 
+[08:15:44] [Server thread/INFO] [minecraft/DedicatedServer]: Preparing level "world"
+[08:15:44] [Server thread/INFO] [minecraft/LoggingLevelLoadListener]: Selecting global world spawn...
+[08:15:49] [Server thread/INFO] [minecraft/LoggingLevelLoadListener]: Loading 0 persistent chunks...
+[08:15:49] [Server thread/INFO] [minecraft/LoggingLevelLoadListener]: Preparing spawn area: 100%
+[08:15:49] [Server thread/INFO] [minecraft/LoggingLevelLoadListener]: Time elapsed: 4971 ms
+[08:15:49] [Server thread/INFO] [minecraft/DedicatedServer]: Done (5.308s)! For help, type "help"
+[08:15:49] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[08:15:49] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[08:15:49] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[08:15:49] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (world): All chunks are saved
+[08:15:49] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[08:15:49] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[08:15:49] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+[08:15:49] [Server thread/INFO] [ne.mi.se.pe.PermissionAPI/]: Successfully initialized permission handler forge:default_handler
+[08:16:15] [Server thread/INFO] [minecraft/PlayerList]: Dev[/[::1]:40712] logged in with entity id 9 at (151.5, 65.0, -541.5)
+[08:16:15] [Server thread/INFO] [minecraft/MinecraftServer]: Dev joined the game
+[08:16:20] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 4038ms or 80 ticks behind
+[08:16:27] [Server thread/INFO] [minecraft/MinecraftServer]: Made Dev a server operator
+[08:16:28] [Server thread/INFO] [minecraft/MinecraftServer]: Set minecraft:overworld to time marker minecraft:noon
+[08:16:28] [Server thread/INFO] [minecraft/MinecraftServer]: Gamerule advance_time is now set to: false
+[08:16:28] [Server thread/INFO] [minecraft/MinecraftServer]: Gamerule advance_weather is now set to: false
+[08:16:28] [Server thread/INFO] [minecraft/MinecraftServer]: Gamerule send_command_feedback is now set to: true
+[08:16:29] [Server thread/INFO] [minecraft/MinecraftServer]: Set Dev's game mode to Spectator Mode
+[08:16:29] [Server thread/INFO] [minecraft/MinecraftServer]: Gamerule keep_inventory is now set to: true
+[08:16:29] [Server thread/INFO] [minecraft/MinecraftServer]: Gamerule immediate_respawn is now set to: true
+[08:16:35] [Server thread/INFO] [minecraft/MinecraftServer]: Marked 49 chunks in minecraft:overworld from [-3, -3] to [3, 3] to be force loaded
+[08:16:36] [Server thread/INFO] [minecraft/MinecraftServer]: Successfully filled 6561 block(s)
+[08:16:36] [Server thread/INFO] [minecraft/MinecraftServer]: No blocks were filled
+[08:16:37] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 2640ms or 52 ticks behind
+[08:16:37] [Server thread/INFO] [minecraft/MinecraftServer]: Set Dev's game mode to Survival Mode
+[08:16:38] [Server thread/INFO] [minecraft/MinecraftServer]: Applied effect Resistance to Dev
+[08:16:38] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 0.500000, 200.000000, 0.500000
+[08:16:44] [Server thread/INFO] [minecraft/MinecraftServer]: No blocks were filled
+[08:16:45] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 0.500000, 200.000000, 0.500000
+[08:16:46] [Server thread/INFO] [minecraft/MinecraftServer]: No items were found on player Dev
+[08:16:46] [Server thread/INFO] [minecraft/MinecraftServer]: No items were found on player Dev
+[08:16:46] [Server thread/INFO] [minecraft/MinecraftServer]: Dev has made the advancement [Better Together]
+[08:16:46] [Server thread/INFO] [minecraft/MinecraftServer]: Replaced a slot on Dev with [4 Rings]
+[08:16:47] [Server thread/INFO] [minecraft/MinecraftServer]: Dev has the following entity data: [{components: {"minecraft:custom_model_data": {strings: ["fire"], flags: [0b, 0b, 0b, 0b, 1b, 1b, 1b, 1b, 1b, 1b]}, "minecraft:custom_data": {Owner: "380df991-f603-344c-a090-369bad2a924a", Rings: 15, Selected: 2}}, count: 1, Slot: 0b, id: "tenrings:rings"}]
+[08:16:49] [Server thread/INFO] [minecraft/MinecraftServer]: Dev has the following entity data: []
+[08:16:49] [Server thread/INFO] [minecraft/MinecraftServer]: Sand has the following entity data: "minecraft:sand"
+[08:16:49] [Server thread/INFO] [minecraft/MinecraftServer]: Sand has the following entity data: "minecraft:sand"
+[08:16:49] [Server thread/INFO] [minecraft/MinecraftServer]: Gravel has the following entity data: "minecraft:gravel"
+[08:16:49] [Server thread/INFO] [minecraft/MinecraftServer]: Gravel has the following entity data: "minecraft:gravel"
+[08:16:49] [Server thread/INFO] [minecraft/MinecraftServer]: Gravel has the following entity data: "minecraft:gravel"
+[08:16:49] [Server thread/INFO] [minecraft/MinecraftServer]: 4 Rings has the following entity data: "tenrings:rings"
+[08:16:49] [Server thread/INFO] [minecraft/MinecraftServer]: Sugar Cane has the following entity data: "minecraft:sugar_cane"
+[08:16:49] [Server thread/INFO] [minecraft/MinecraftServer]: Sugar Cane has the following entity data: "minecraft:sugar_cane"
+[08:16:51] [Server thread/INFO] [co.te.TenRings/]: Built the shrine of time at 141 71 -19
+[08:16:55] [Server thread/INFO] [minecraft/MinecraftServer]: Dev has the following entity data: [{components: {"minecraft:custom_model_data": {strings: ["fire"], flags: [0b, 0b, 0b, 0b, 1b, 1b, 1b, 1b, 1b, 1b]}, "minecraft:custom_data": {Owner: "380df991-f603-344c-a090-369bad2a924a", Rings: 15, Selected: 2}}, count: 1, Slot: 0b, id: "tenrings:rings"}]
+[08:16:55] [Server thread/INFO] [minecraft/MinecraftServer]: Sand has the following entity data: "minecraft:sand"
+[08:16:55] [Server thread/INFO] [minecraft/MinecraftServer]: Sand has the following entity data: "minecraft:sand"
+[08:16:55] [Server thread/INFO] [minecraft/MinecraftServer]: Gravel has the following entity data: "minecraft:gravel"
+[08:16:55] [Server thread/INFO] [minecraft/MinecraftServer]: Gravel has the following entity data: "minecraft:gravel"
+[08:16:55] [Server thread/INFO] [minecraft/MinecraftServer]: Sugar Cane has the following entity data: "minecraft:sugar_cane"
+[08:16:55] [Server thread/INFO] [minecraft/MinecraftServer]: Sugar Cane has the following entity data: "minecraft:sugar_cane"
+[08:16:55] [Server thread/INFO] [minecraft/MinecraftServer]: Dev has the following entity data: [{components: {"minecraft:custom_model_data": {strings: ["fire"], flags: [0b, 0b, 0b, 0b, 1b, 1b, 1b, 1b, 1b, 1b]}, "minecraft:custom_data": {Owner: "380df991-f603-344c-a090-369bad2a924a", Rings: 15, Selected: 2}}, count: 1, Slot: 0b, id: "tenrings:rings"}]
+[08:16:56] [Server thread/INFO] [minecraft/MinecraftServer]: Gamerule keep_inventory is now set to: false
+[08:16:56] [Server thread/INFO] [minecraft/MinecraftServer]: Removed 1 item(s) from player Dev
+[08:16:56] [Server thread/INFO] [minecraft/MinecraftServer]: Replaced a slot on Dev with [4 Rings]
+[08:16:57] [Server thread/INFO] [minecraft/MinecraftServer]: Dev was killed
+[08:16:57] [Server thread/INFO] [minecraft/MinecraftServer]: Killed Dev
+[08:17:02] [Server thread/INFO] [minecraft/MinecraftServer]: Dev has the following entity data: [{components: {"minecraft:custom_model_data": {strings: ["fire"], flags: [0b, 0b, 0b, 0b, 1b, 1b, 1b, 1b, 1b, 1b]}, "minecraft:custom_data": {Owner: "380df991-f603-344c-a090-369bad2a924a", Rings: 15, Selected: 2}}, count: 1, Slot: 0b, id: "tenrings:rings"}]
+[08:17:03] [Server thread/INFO] [minecraft/MinecraftServer]: Sand has the following entity data: "minecraft:sand"
+[08:17:03] [Server thread/INFO] [minecraft/MinecraftServer]: Sand has the following entity data: "minecraft:sand"
+[08:17:03] [Server thread/INFO] [minecraft/MinecraftServer]: Stick has the following entity data: "minecraft:stick"
+[08:17:03] [Server thread/INFO] [minecraft/MinecraftServer]: Mangrove Propagule has the following entity data: "minecraft:mangrove_propagule"
+[08:17:03] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 0.500000, 200.000000, 0.500000
+[08:17:07] [Server thread/INFO] [minecraft/MinecraftServer]: Removed 1 item(s) from player Dev
+[08:17:08] [Server thread/INFO] [minecraft/MinecraftServer]: Dev has the following entity data: [I; 940439953, -167562164, -1601161573, -1389718966]
+[08:17:08] [Server thread/INFO] [minecraft/MinecraftServer]: Dev has made the advancement [We Need to Go Deeper]
+[08:17:08] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 0.500000, 200.000000, 0.500000
+[08:17:12] [Server thread/INFO] [minecraft/MinecraftServer]: Dev fell from a high place
+[08:17:14] [Server thread/INFO] [minecraft/MinecraftServer]: That position is not loaded
+[08:17:14] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 0.500000, 199.000000, 0.500000
+[08:17:15] [Server thread/INFO] [minecraft/MinecraftServer]: Summoned new Ring of Fire
+[08:17:16] [Server thread/INFO] [minecraft/MinecraftServer]: Dev has made the advancement [The First Ring]
+[08:17:18] [Server thread/INFO] [minecraft/MinecraftServer]: Dev fell from a high place
+[08:17:19] [Server thread/INFO] [minecraft/MinecraftServer]: Dev has the following entity data: [{components: {"minecraft:custom_data": {Owner: "380df991-f603-344c-a090-369bad2a924a"}}, count: 1, Slot: 0b, id: "tenrings:ring_of_fire"}]
+[08:17:19] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 0.500000, 200.000000, 0.500000
+[08:17:24] [Server thread/INFO] [minecraft/MinecraftServer]: Removed 1 item(s) from player Dev
+[08:17:24] [Server thread/INFO] [minecraft/MinecraftServer]: Summoned new Ring of Fire
+[08:17:26] [Server thread/INFO] [minecraft/MinecraftServer]: Dev has the following entity data: [{components: {"minecraft:custom_data": {Owner: "380df991-f603-344c-a090-369bad2a924a"}}, count: 1, Slot: 0b, id: "tenrings:ring_of_fire"}]
+[08:17:27] [Server thread/INFO] [minecraft/MinecraftServer]: Removed 1 item(s) from player Dev
+[08:17:27] [Server thread/INFO] [minecraft/MinecraftServer]: Replaced a slot on Dev with [Dirt]
+[08:17:27] [Server thread/INFO] [minecraft/MinecraftServer]: Replaced a slot on Dev with [Dirt]
+[08:17:27] [Server thread/INFO] [minecraft/MinecraftServer]: Replaced a slot on Dev with [Dirt]
+[08:17:27] [Server thread/INFO] [minecraft/MinecraftServer]: Replaced a slot on Dev with [Dirt]
+[08:17:27] [Server thread/INFO] [minecraft/MinecraftServer]: Replaced a slot on Dev with [Dirt]
+[08:17:27] [Server thread/INFO] [minecraft/MinecraftServer]: Replaced a slot on Dev with [Dirt]
+[08:17:27] [Server thread/INFO] [minecraft/MinecraftServer]: Replaced a slot on Dev with [Dirt]
+[08:17:27] [Server thread/INFO] [minecraft/MinecraftServer]: Replaced a slot on Dev with [Dirt]
+[08:17:27] [Server thread/INFO] [minecraft/MinecraftServer]: Replaced a slot on Dev with [Dirt]
+[08:17:27] [Server thread/INFO] [minecraft/MinecraftServer]: Replaced a slot on Dev with [Dirt]
+[08:17:27] [Server thread/INFO] [minecraft/MinecraftServer]: Replaced a slot on Dev with [Dirt]
+[08:17:27] [Server thread/INFO] [minecraft/MinecraftServer]: Replaced a slot on Dev with [Dirt]
+[08:17:27] [Server thread/INFO] [minecraft/MinecraftServer]: Replaced a slot on Dev with [Dirt]
+[08:17:27] [Server thread/INFO] [minecraft/MinecraftServer]: Replaced a slot on Dev with [Dirt]
+[08:17:27] [Server thread/INFO] [minecraft/MinecraftServer]: Replaced a slot on Dev with [Dirt]
+[08:17:27] [Server thread/INFO] [minecraft/MinecraftServer]: Replaced a slot on Dev with [Dirt]
+[08:17:27] [Server thread/INFO] [minecraft/MinecraftServer]: Replaced a slot on Dev with [Dirt]
+[08:17:27] [Server thread/INFO] [minecraft/MinecraftServer]: Replaced a slot on Dev with [Dirt]
+[08:17:27] [Server thread/INFO] [minecraft/MinecraftServer]: Replaced a slot on Dev with [Dirt]
+[08:17:27] [Server thread/INFO] [minecraft/MinecraftServer]: Replaced a slot on Dev with [Dirt]
+[08:17:27] [Server thread/INFO] [minecraft/MinecraftServer]: Replaced a slot on Dev with [Dirt]
+[08:17:27] [Server thread/INFO] [minecraft/MinecraftServer]: Replaced a slot on Dev with [Dirt]
+[08:17:27] [Server thread/INFO] [minecraft/MinecraftServer]: Replaced a slot on Dev with [Dirt]
+[08:17:27] [Server thread/INFO] [minecraft/MinecraftServer]: Replaced a slot on Dev with [Dirt]
+[08:17:28] [Server thread/INFO] [minecraft/MinecraftServer]: Replaced a slot on Dev with [Dirt]
+[08:17:28] [Server thread/INFO] [minecraft/MinecraftServer]: Replaced a slot on Dev with [Dirt]
+[08:17:28] [Server thread/INFO] [minecraft/MinecraftServer]: Replaced a slot on Dev with [Dirt]
+[08:17:28] [Server thread/INFO] [minecraft/MinecraftServer]: Replaced a slot on Dev with [Dirt]
+[08:17:28] [Server thread/INFO] [minecraft/MinecraftServer]: Replaced a slot on Dev with [Dirt]
+[08:17:28] [Server thread/INFO] [minecraft/MinecraftServer]: Replaced a slot on Dev with [Dirt]
+[08:17:28] [Server thread/INFO] [minecraft/MinecraftServer]: Replaced a slot on Dev with [Dirt]
+[08:17:28] [Server thread/INFO] [minecraft/MinecraftServer]: Replaced a slot on Dev with [Dirt]
+[08:17:28] [Server thread/INFO] [minecraft/MinecraftServer]: Replaced a slot on Dev with [Dirt]
+[08:17:28] [Server thread/INFO] [minecraft/MinecraftServer]: Replaced a slot on Dev with [Dirt]
+[08:17:28] [Server thread/INFO] [minecraft/MinecraftServer]: Replaced a slot on Dev with [Dirt]
+[08:17:28] [Server thread/INFO] [minecraft/MinecraftServer]: Replaced a slot on Dev with [Dirt]
+[08:17:28] [Server thread/INFO] [minecraft/MinecraftServer]: Summoned new Ring of Fire
+[08:17:33] [Server thread/INFO] [minecraft/MinecraftServer]: Dev has the following entity data: [{count: 64, Slot: 0b, id: "minecraft:dirt"}, {count: 64, Slot: 1b, id: "minecraft:dirt"}, {count: 64, Slot: 2b, id: "minecraft:dirt"}, {count: 64, Slot: 3b, id: "minecraft:dirt"}, {count: 64, Slot: 4b, id: "minecraft:dirt"}, {count: 64, Slot: 5b, id: "minecraft:dirt"}, {count: 64, Slot: 6b, id: "minecraft:dirt"}, {count: 64, Slot: 7b, id: "minecraft:dirt"}, {count: 64, Slot: 8b, id: "minecraft:dirt"}, {count: 64, Slot: 9b, id: "minecraft:dirt"}, {count: 64, Slot: 10b, id: "minecraft:dirt"}, {count: 64, Slot: 11b, id: "minecraft:dirt"}, {count: 64, Slot: 12b, id: "minecraft:dirt"}, {count: 64, Slot: 13b, id: "minecraft:dirt"}, {count: 64, Slot: 14b, id: "minecraft:dirt"}, {count: 64, Slot: 15b, id: "minecraft:dirt"}, {count: 64, Slot: 16b, id: "minecraft:dirt"}, {count: 64, Slot: 17b, id: "minecraft:dirt"}, {count: 64, Slot: 18b, id: "minecraft:dirt"}, {count: 64, Slot: 19b, id: "minecraft:dirt"}, {count: 64, Slot: 20b, id: "minecraft:dirt"}, {count: 64, Slot: 21b, id: "minecraft:dirt"}, {count: 64, Slot: 22b, id: "minecraft:dirt"}, {count: 64, Slot: 23b, id: "minecraft:dirt"}, {count: 64, Slot: 24b, id: "minecraft:dirt"}, {count: 64, Slot: 25b, id: "minecraft:dirt"}, {count: 64, Slot: 26b, id: "minecraft:dirt"}, {count: 64, Slot: 27b, id: "minecraft:dirt"}, {count: 64, Slot: 28b, id: "minecraft:dirt"}, {count: 64, Slot: 29b, id: "minecraft:dirt"}, {count: 64, Slot: 30b, id: "minecraft:dirt"}, {count: 64, Slot: 31b, id: "minecraft:dirt"}, {count: 64, Slot: 32b, id: "minecraft:dirt"}, {count: 64, Slot: 33b, id: "minecraft:dirt"}, {count: 64, Slot: 34b, id: "minecraft:dirt"}, {count: 64, Slot: 35b, id: "minecraft:dirt"}]
+[08:17:34] [Server thread/INFO] [minecraft/MinecraftServer]: Sand has the following entity data: "minecraft:sand"
+[08:17:34] [Server thread/INFO] [minecraft/MinecraftServer]: Sand has the following entity data: "minecraft:sand"
+[08:17:34] [Server thread/INFO] [minecraft/MinecraftServer]: Gravel has the following entity data: "minecraft:gravel"
+[08:17:34] [Server thread/INFO] [minecraft/MinecraftServer]: Mangrove Propagule has the following entity data: "minecraft:mangrove_propagule"
+[08:17:34] [Server thread/INFO] [minecraft/MinecraftServer]: Gravel has the following entity data: "minecraft:gravel"
+[08:17:34] [Server thread/INFO] [minecraft/MinecraftServer]: Sugar Cane has the following entity data: "minecraft:sugar_cane"
+[08:17:34] [Server thread/INFO] [minecraft/MinecraftServer]: Sugar Cane has the following entity data: "minecraft:sugar_cane"
+[08:17:34] [Server thread/INFO] [minecraft/MinecraftServer]: Mangrove Propagule has the following entity data: "minecraft:mangrove_propagule"
+[08:17:34] [Server thread/INFO] [minecraft/MinecraftServer]: Mangrove Propagule has the following entity data: "minecraft:mangrove_propagule"
+[08:17:34] [Server thread/INFO] [minecraft/MinecraftServer]: Replaced a slot on Dev with [Air]
+[08:17:35] [Server thread/INFO] [minecraft/MinecraftServer]: Dev has the following entity data: [{count: 64, Slot: 0b, id: "minecraft:dirt"}, {count: 64, Slot: 1b, id: "minecraft:dirt"}, {count: 64, Slot: 2b, id: "minecraft:dirt"}, {count: 64, Slot: 3b, id: "minecraft:dirt"}, {components: {"minecraft:custom_data": {Owner: "380df991-f603-344c-a090-369bad2a924a"}}, count: 1, Slot: 4b, id: "tenrings:ring_of_fire"}, {count: 64, Slot: 5b, id: "minecraft:dirt"}, {count: 64, Slot: 6b, id: "minecraft:dirt"}, {count: 64, Slot: 7b, id: "minecraft:dirt"}, {count: 64, Slot: 8b, id: "minecraft:dirt"}, {count: 64, Slot: 9b, id: "minecraft:dirt"}, {count: 64, Slot: 10b, id: "minecraft:dirt"}, {count: 64, Slot: 11b, id: "minecraft:dirt"}, {count: 64, Slot: 12b, id: "minecraft:dirt"}, {count: 64, Slot: 13b, id: "minecraft:dirt"}, {count: 64, Slot: 14b, id: "minecraft:dirt"}, {count: 64, Slot: 15b, id: "minecraft:dirt"}, {count: 64, Slot: 16b, id: "minecraft:dirt"}, {count: 64, Slot: 17b, id: "minecraft:dirt"}, {count: 64, Slot: 18b, id: "minecraft:dirt"}, {count: 64, Slot: 19b, id: "minecraft:dirt"}, {count: 64, Slot: 20b, id: "minecraft:dirt"}, {count: 64, Slot: 21b, id: "minecraft:dirt"}, {count: 64, Slot: 22b, id: "minecraft:dirt"}, {count: 64, Slot: 23b, id: "minecraft:dirt"}, {count: 64, Slot: 24b, id: "minecraft:dirt"}, {count: 64, Slot: 25b, id: "minecraft:dirt"}, {count: 64, Slot: 26b, id: "minecraft:dirt"}, {count: 64, Slot: 27b, id: "minecraft:dirt"}, {count: 64, Slot: 28b, id: "minecraft:dirt"}, {count: 64, Slot: 29b, id: "minecraft:dirt"}, {count: 64, Slot: 30b, id: "minecraft:dirt"}, {count: 64, Slot: 31b, id: "minecraft:dirt"}, {count: 64, Slot: 32b, id: "minecraft:dirt"}, {count: 64, Slot: 33b, id: "minecraft:dirt"}, {count: 64, Slot: 34b, id: "minecraft:dirt"}, {count: 64, Slot: 35b, id: "minecraft:dirt"}]
+[08:18:07] [Server thread/INFO] [minecraft/PlayerList]: Enemy[/[::1]:46294] logged in with entity id 1128 at (167.5, 68.0, -551.5)
+[08:18:07] [Server thread/INFO] [minecraft/MinecraftServer]: Enemy joined the game
+[08:18:12] [Server thread/INFO] [co.te.TenRings/]: Built the shrine of ice at 296 72 -525
+[08:18:21] [Server thread/INFO] [minecraft/MinecraftServer]: Applied effect Resistance to Enemy
+[08:18:21] [Server thread/INFO] [minecraft/MinecraftServer]: Killed 21 entities
+[08:18:21] [Server thread/INFO] [minecraft/MinecraftServer]: Removed 2241 item(s) from player Dev
+[08:18:21] [Server thread/INFO] [minecraft/MinecraftServer]: No items were found on player Enemy
+[08:18:22] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 0.500000, 200.000000, 0.500000
+[08:18:22] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Enemy to 0.500000, 200.000000, 12.500000
+[08:18:23] [Server thread/INFO] [minecraft/MinecraftServer]: Summoned new Ring of Fire
+[08:18:28] [Server thread/INFO] [minecraft/MinecraftServer]: Dev has the following entity data: []
+[08:18:28] [Server thread/INFO] [minecraft/MinecraftServer]: Enemy has the following entity data: []
+[08:18:29] [Server thread/INFO] [minecraft/MinecraftServer]: Mangrove Propagule has the following entity data: "minecraft:mangrove_propagule"
+[08:18:29] [Server thread/INFO] [minecraft/MinecraftServer]: Ring of Fire has the following entity data: "tenrings:ring_of_fire"
+[08:18:29] [Server thread/INFO] [minecraft/MinecraftServer]: Mangrove Propagule has the following entity data: "minecraft:mangrove_propagule"
+[08:18:29] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Enemy to 0.500000, 200.000000, 30.500000
+[08:18:32] [Server thread/INFO] [minecraft/MinecraftServer]: Dev has the following entity data: [{components: {"minecraft:custom_data": {Owner: "380df991-f603-344c-a090-369bad2a924a"}}, count: 1, Slot: 0b, id: "tenrings:ring_of_fire"}]
+[08:18:32] [Server thread/INFO] [minecraft/MinecraftServer]: Mangrove Propagule has the following entity data: "minecraft:mangrove_propagule"
+[08:18:32] [Server thread/INFO] [minecraft/MinecraftServer]: Mangrove Propagule has the following entity data: "minecraft:mangrove_propagule"
+[08:18:32] [Server thread/INFO] [minecraft/MinecraftServer]: Mangrove Propagule has the following entity data: "minecraft:mangrove_propagule"
+[08:18:32] [Server thread/INFO] [minecraft/MinecraftServer]: Killed 3 entities
+[08:18:33] [Server thread/INFO] [minecraft/MinecraftServer]: Removed 1 item(s) from player Dev
+[08:18:33] [Server thread/INFO] [minecraft/MinecraftServer]: No items were found on player Enemy
+[08:18:33] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 0.500000, 200.000000, 0.500000
+[08:18:33] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Enemy to 0.500000, 200.000000, 23.500000
+[08:18:34] [Server thread/INFO] [minecraft/MinecraftServer]: Summoned new Ring of Fire
+[08:18:39] [Server thread/INFO] [minecraft/MinecraftServer]: Dev has the following entity data: [{components: {"minecraft:custom_data": {Owner: "380df991-f603-344c-a090-369bad2a924a"}}, count: 1, Slot: 0b, id: "tenrings:ring_of_fire"}]
+[08:18:40] [Server thread/INFO] [minecraft/MinecraftServer]: Enemy has the following entity data: []
+[08:18:40] [Server thread/INFO] [minecraft/MinecraftServer]: Mangrove Propagule has the following entity data: "minecraft:mangrove_propagule"
+[08:18:40] [Server thread/INFO] [minecraft/MinecraftServer]: Set Enemy's game mode to Spectator Mode
+[08:18:41] [Server thread/INFO] [minecraft/MinecraftServer]: Killed Mangrove Propagule
+[08:18:41] [Server thread/INFO] [minecraft/MinecraftServer]: Removed 1 item(s) from player Dev
+[08:18:41] [Server thread/INFO] [minecraft/MinecraftServer]: No items were found on player Enemy
+[08:18:41] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 0.500000, 200.000000, 0.500000
+[08:18:42] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Enemy to 0.500000, 200.000000, 12.500000
+[08:18:42] [Server thread/INFO] [minecraft/MinecraftServer]: Summoned new Ring of Fire
+[08:18:47] [Server thread/INFO] [minecraft/MinecraftServer]: Dev has the following entity data: [{components: {"minecraft:custom_data": {Owner: "380df991-f603-344c-a090-369bad2a924a"}}, count: 1, Slot: 0b, id: "tenrings:ring_of_fire"}]
+[08:18:48] [Server thread/INFO] [minecraft/MinecraftServer]: Enemy has the following entity data: []
+[08:18:48] [Server thread/INFO] [minecraft/MinecraftServer]: Set Enemy's game mode to Survival Mode
+[08:18:49] [Server thread/INFO] [minecraft/MinecraftServer]: No entity was found
+[08:18:49] [Server thread/INFO] [minecraft/MinecraftServer]: Removed 1 item(s) from player Dev
+[08:18:49] [Server thread/INFO] [minecraft/MinecraftServer]: No items were found on player Enemy
+[08:18:49] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Enemy to 3.500000, 200.000000, 9.500000
+[08:18:50] [Server thread/INFO] [minecraft/MinecraftServer]: Summoned new Ring of Fire
+[08:18:50] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Enemy to 3.500000, 200.000000, 3.500000
+[08:18:50] [Server thread/INFO] [minecraft/MinecraftServer]: Enemy has made the advancement [The First Ring]
+[08:18:53] [Server thread/INFO] [minecraft/MinecraftServer]: Dev has the following entity data: []
+[08:18:53] [Server thread/INFO] [minecraft/MinecraftServer]: Enemy has the following entity data: [{components: {"minecraft:custom_data": {Owner: "20cf3eeb-0b7e-3a3e-aae9-b309d0eb0b21"}}, count: 1, Slot: 0b, id: "tenrings:ring_of_fire"}]
+[08:18:53] [Server thread/INFO] [minecraft/MinecraftServer]: Enemy has the following entity data: [{components: {"minecraft:custom_data": {Owner: "20cf3eeb-0b7e-3a3e-aae9-b309d0eb0b21"}}, count: 1, Slot: 0b, id: "tenrings:ring_of_fire"}]
+[08:18:54] [Server thread/INFO] [minecraft/MinecraftServer]: Enemy was killed
+[08:18:54] [Server thread/INFO] [minecraft/MinecraftServer]: Killed Enemy
+[08:19:01] [Server thread/INFO] [minecraft/MinecraftServer]: Enemy has the following entity data: []
+[08:19:01] [Server thread/INFO] [minecraft/MinecraftServer]: Ring of Fire has the following entity data: "tenrings:ring_of_fire"
+[08:19:01] [Server thread/INFO] [minecraft/MinecraftServer]: Mangrove Propagule has the following entity data: "minecraft:mangrove_propagule"
+[08:19:01] [Server thread/INFO] [minecraft/MinecraftServer]: Killed 2 entities
+[08:19:02] [Server thread/INFO] [minecraft/MinecraftServer]: No items were found on player Dev
+[08:19:02] [Server thread/INFO] [minecraft/MinecraftServer]: Replaced a slot on Dev with [4 Rings]
+[08:19:03] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Enemy to 0.500000, 200.000000, 8.500000
+[08:19:03] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 0.500000, 200.000000, 0.500000
+[08:19:04] [Server thread/INFO] [minecraft/MinecraftServer]: Dev was killed
+[08:19:04] [Server thread/INFO] [minecraft/MinecraftServer]: Killed Dev
+[08:19:05] [Server thread/INFO] [minecraft/MinecraftServer]: Dev has the following entity data: []
+[08:19:06] [Server thread/INFO] [minecraft/MinecraftServer]: 4 Rings has the following entity data: "tenrings:rings"
+[08:19:06] [Server thread/INFO] [minecraft/MinecraftServer]: Mangrove Propagule has the following entity data: "minecraft:mangrove_propagule"
+[08:19:06] [Server thread/INFO] [minecraft/MinecraftServer]: Killed 2 entities
+[08:19:06] [Server thread/INFO] [minecraft/MinecraftServer]: No items were found on player Dev
+[08:19:06] [Server thread/INFO] [minecraft/MinecraftServer]: No items were found on player Enemy
+[08:19:07] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: Enemy lost connection: Kicked by an operator
+[08:19:07] [Server thread/INFO] [minecraft/MinecraftServer]: Enemy left the game
+[08:19:07] [Server thread/INFO] [minecraft/MinecraftServer]: Kicked Enemy: Kicked by an operator
+[08:19:07] [Server thread/WARN] [minecraft/Connection]: handleDisconnection() called twice
+[08:19:10] [Server thread/INFO] [minecraft/MinecraftServer]: Replaced a slot on Dev with [Dirt]
+[08:19:10] [Server thread/INFO] [minecraft/MinecraftServer]: Replaced a slot on Dev with [Dirt]
+[08:19:10] [Server thread/INFO] [minecraft/MinecraftServer]: Replaced a slot on Dev with [Dirt]
+[08:19:10] [Server thread/INFO] [minecraft/MinecraftServer]: Replaced a slot on Dev with [Dirt]
+[08:19:10] [Server thread/INFO] [minecraft/MinecraftServer]: Replaced a slot on Dev with [Dirt]
+[08:19:10] [Server thread/INFO] [minecraft/MinecraftServer]: Replaced a slot on Dev with [Dirt]
+[08:19:10] [Server thread/INFO] [minecraft/MinecraftServer]: Replaced a slot on Dev with [Dirt]
+[08:19:10] [Server thread/INFO] [minecraft/MinecraftServer]: Replaced a slot on Dev with [Dirt]
+[08:19:10] [Server thread/INFO] [minecraft/MinecraftServer]: Replaced a slot on Dev with [Dirt]
+[08:19:10] [Server thread/INFO] [minecraft/MinecraftServer]: Replaced a slot on Dev with [Dirt]
+[08:19:10] [Server thread/INFO] [minecraft/MinecraftServer]: Replaced a slot on Dev with [Dirt]
+[08:19:10] [Server thread/INFO] [minecraft/MinecraftServer]: Replaced a slot on Dev with [Dirt]
+[08:19:10] [Server thread/INFO] [minecraft/MinecraftServer]: Replaced a slot on Dev with [Dirt]
+[08:19:10] [Server thread/INFO] [minecraft/MinecraftServer]: Replaced a slot on Dev with [Dirt]
+[08:19:10] [Server thread/INFO] [minecraft/MinecraftServer]: Replaced a slot on Dev with [Dirt]
+[08:19:10] [Server thread/INFO] [minecraft/MinecraftServer]: Replaced a slot on Dev with [Dirt]
+[08:19:10] [Server thread/INFO] [minecraft/MinecraftServer]: Replaced a slot on Dev with [Dirt]
+[08:19:10] [Server thread/INFO] [minecraft/MinecraftServer]: Replaced a slot on Dev with [Dirt]
+[08:19:10] [Server thread/INFO] [minecraft/MinecraftServer]: Replaced a slot on Dev with [Dirt]
+[08:19:10] [Server thread/INFO] [minecraft/MinecraftServer]: Replaced a slot on Dev with [Dirt]
+[08:19:10] [Server thread/INFO] [minecraft/MinecraftServer]: Replaced a slot on Dev with [Dirt]
+[08:19:10] [Server thread/INFO] [minecraft/MinecraftServer]: Replaced a slot on Dev with [Dirt]
+[08:19:10] [Server thread/INFO] [minecraft/MinecraftServer]: Replaced a slot on Dev with [Dirt]
+[08:19:10] [Server thread/INFO] [minecraft/MinecraftServer]: Replaced a slot on Dev with [Dirt]
+[08:19:10] [Server thread/INFO] [minecraft/MinecraftServer]: Replaced a slot on Dev with [Dirt]
+[08:19:10] [Server thread/INFO] [minecraft/MinecraftServer]: Replaced a slot on Dev with [Dirt]
+[08:19:10] [Server thread/INFO] [minecraft/MinecraftServer]: Replaced a slot on Dev with [Dirt]
+[08:19:10] [Server thread/INFO] [minecraft/MinecraftServer]: Replaced a slot on Dev with [Dirt]
+[08:19:10] [Server thread/INFO] [minecraft/MinecraftServer]: Replaced a slot on Dev with [Dirt]
+[08:19:10] [Server thread/INFO] [minecraft/MinecraftServer]: Replaced a slot on Dev with [Dirt]
+[08:19:11] [Server thread/INFO] [minecraft/MinecraftServer]: Replaced a slot on Dev with [Dirt]
+[08:19:11] [Server thread/INFO] [minecraft/MinecraftServer]: Replaced a slot on Dev with [Dirt]
+[08:19:11] [Server thread/INFO] [minecraft/MinecraftServer]: Replaced a slot on Dev with [Dirt]
+[08:19:11] [Server thread/INFO] [minecraft/MinecraftServer]: Replaced a slot on Dev with [Dirt]
+[08:19:11] [Server thread/INFO] [minecraft/MinecraftServer]: Replaced a slot on Dev with [Dirt]
+[08:19:11] [Server thread/INFO] [minecraft/MinecraftServer]: Replaced a slot on Dev with [Dirt]
+[08:19:11] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 0.500000, 200.000000, 0.500000
+[08:19:14] [Server thread/INFO] [minecraft/MinecraftServer]: Summoned new Ring of Fire
+[08:19:18] [Server thread/INFO] [minecraft/MinecraftServer]: Saving the game (this may take a moment!)
+[08:19:19] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (world): All chunks are saved
+[08:19:19] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[08:19:19] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[08:19:19] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+[08:19:19] [Server thread/INFO] [minecraft/MinecraftServer]: Saved the game
+[08:19:22] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping the server
+[08:19:22] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[08:19:22] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
+[08:19:22] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: Dev lost connection: Server closed
+[08:19:23] [Server thread/INFO] [minecraft/MinecraftServer]: Dev left the game
+[08:19:23] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
+[08:19:23] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[08:19:24] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[08:19:24] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[08:19:24] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (world): All chunks are saved
+[08:19:24] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[08:19:24] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[08:19:24] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved

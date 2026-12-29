@@ -1,0 +1,21 @@
+joined True
+owner written fire"], flags: [0b, 0b, 0b, 0b, 1b, 1b, 1b, 1b, 1b, 1b]}, "minecraft:custom_data": {Owner: "380df991-f603-344c-a090-369bad2a924a", Rings: 15, Selected: 2}}, count: 1, Slot: 0b, id: "tenrings:rings"}]
+1 dropped: inventory [] ground 8
+  alone, 3 s later: inventory ['tenrings:rings'] ground 6
+  rings still 4 fire"], flags: [0b, 0b, 0b, 0b, 1b, 1b, 1b, 1b, 1b, 1b]}, "minecraft:custom_data": {Owner: "380df991-f603-344c-a090-369bad2a924a", Rings: 15, Selected: 2}}, count: 1, Slot: 0b, id: "tenrings:rings"}]
+2 died alone: inventory ['tenrings:rings'] ground 4
+uuid 380df991-f603-344c-a090-369bad2a924a
+3 me in the nether, ring in the overworld: ['tenrings:ring_of_fire']
+4 fell into the void: ['tenrings:ring_of_fire']
+5 full inventory: [] ground 9
+  room now: ['tenrings:ring_of_fire']
+enemy joined True
+6 other player 10 blocks away: mine [] his [] ground 3
+  he goes away: mine ['tenrings:ring_of_fire'] ground 3
+7 other player 20 blocks away: mine ['tenrings:ring_of_fire'] his [] ground 1
+8 other player is a spectator, 10 blocks: mine ['tenrings:ring_of_fire'] his [] ground 0
+9 he takes it: mine [] his ['tenrings:ring_of_fire'] owner is he now True
+  he dies next to me (15 blocks): his [] ground 2
+10 I die, he is 8 blocks away: mine [] ground 2
+11 waiting: ground 0
+after a restart: ['tenrings:ring_of_fire']

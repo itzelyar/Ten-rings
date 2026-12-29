@@ -1,0 +1,3 @@
+31:2026-12-29T08:19:55.043658212Z Server thread ERROR An exception occurred processing Appender DebugFile
+32:org.apache.logging.log4j.core.appender.AppenderLoggingException: java.lang.NoClassDefFoundError: Could not initialize class io.netty.channel.kqueue.Native
+76:Caused by: java.lang.ExceptionInInitializerError: Exception java.lang.IllegalStateException: Only supported on OSX/BSD [in thread "Server thread"]
