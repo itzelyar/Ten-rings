@@ -23,6 +23,8 @@ A Minecraft **Forge 26.2** mod: find ten Magic Stones, craft ten rings, and put 
 
 There are no other Magic Stones, so there is **only one of every ring**. They never disappear when they lie on the ground, and lava can't burn them.
 
+**They come back to you.** When your rings lie on the ground, or when you die, they come back to you by themselves, no matter how far away you are. But if another player is within 15 blocks of them, they stay there and he can take them. Then they belong to him.
+
 The shrines also appear in worlds you already have, but never where somebody has lived. With cheats, `/tenrings` shows where all ten are.
 
 ## Controls

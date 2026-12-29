@@ -59,5 +59,7 @@
   "item.tenrings.magic_stone_of_time": "Magic Stone of Time",
   "item.tenrings.ring_of_time": "Ring of Time",
   "power.tenrings.time": "Time",
-  "power.tenrings.time.info": "everybody is slow, only you are fast"
+  "power.tenrings.time.info": "everybody is slow, only you are fast",
+  "message.tenrings.back": "Your rings came back to you",
+  "message.tenrings.no_room": "Your rings want to come back: make room in your inventory!"
 }

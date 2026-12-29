@@ -98,7 +98,7 @@ public class FlyingRingRenderer extends EntityRenderer<FlyingRing, FlyingRingRen
 
     @Override
     public void submit(State state, PoseStack poseStack, SubmitNodeCollector collector, CameraRenderState camera) {
-        if ((state.mode == FlyingRing.THROWN || state.mode == FlyingRing.ZAP) && state.distanceToCameraSq < 3.0) return; // it is back at your hand: don't cover the whole screen
+        if ((state.mode == FlyingRing.THROWN || state.mode == FlyingRing.RETURN || state.mode == FlyingRing.ZAP) && state.distanceToCameraSq < 3.0) return; // it is back at your hand: don't cover the whole screen
         if (state.radius < 0.02F) return;
         poseStack.pushPose();
         boolean cast = state.mode >= FlyingRing.PUNCH, large = cast && state.mode != FlyingRing.GUN && state.mode != FlyingRing.ZAP;

@@ -14,6 +14,9 @@ public final class Config {
     public static final ForgeConfigSpec.IntValue SHRINE_AREA = B
             .comment("How big the area with the ten Ring Shrines is (2000 = 2000 x 2000 blocks around the spawn, so never more than 1000 blocks away). Shrines that are already built stay where they are")
             .defineInRange("ringShrineAreaSize", 2000, 300, 100000);
+    public static final ForgeConfigSpec.DoubleValue RETURN_DISTANCE = B
+            .comment("Rings on the ground come back to you, but not when another player is so many blocks close to them. 0 = they never come back")
+            .defineInRange("returnDistance", 15.0, 0.0, 1000.0);
     public static final ForgeConfigSpec.DoubleValue THROW_DAMAGE = B
             .comment("Left-click: damage of the whole throw with one ring. It can hit on its way out and again on its way back")
             .defineInRange("throwDamage", 4.0, 0.0, 1000.0);

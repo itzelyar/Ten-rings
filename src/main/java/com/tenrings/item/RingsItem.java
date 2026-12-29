@@ -7,9 +7,13 @@ import com.tenrings.power.Powers;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -21,6 +25,7 @@ import net.minecraft.world.level.Level;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.UUID;
 import java.util.function.Consumer;
 
 /**
@@ -130,6 +135,29 @@ public class RingsItem extends Item {
         int count = count(rings(stack));
         return count == RingPower.COUNT ? Component.translatable("item.tenrings.rings") : Component.translatable("item.tenrings.rings.count", count);
     }
+
+    /** The last player who had these rings, or null. */
+    static UUID owner(ItemStack stack) {
+        String owner = data(stack).getStringOr("Owner", "");
+        try {
+            return owner.isEmpty() ? null : UUID.fromString(owner);
+        } catch (IllegalArgumentException e) {
+            return null;
+        }
+    }
+
+    /** The rings remember who has them. */
+    @Override
+    public void inventoryTick(ItemStack stack, ServerLevel level, Entity entity, EquipmentSlot slot) {
+        super.inventoryTick(stack, level, entity, slot);
+        if (entity instanceof ServerPlayer player && !player.getUUID().equals(owner(stack))) {
+            CustomData.update(DataComponents.CUSTOM_DATA, stack, tag -> tag.putString("Owner", player.getUUID().toString()));
+        }
+    }
+
+    /** They come back to you when they lie on the ground: see RingReturn. */
+    @Override
+    public boolean onEntityItemUpdate(ItemStack stack, ItemEntity entity) { return RingReturn.onGround(stack, entity); }
 
     /** There is only one in the whole world, so it never disappears when it lies on the ground. */
     @Override

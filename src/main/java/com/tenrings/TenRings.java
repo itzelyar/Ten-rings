@@ -4,6 +4,7 @@ import com.mojang.logging.LogUtils;
 import com.tenrings.entity.FlyingRing;
 import com.tenrings.item.MagicStoneItem;
 import com.tenrings.item.RingAnvil;
+import com.tenrings.item.RingReturn;
 import com.tenrings.item.RingsItem;
 import com.tenrings.network.Network;
 import com.tenrings.power.RingPower;
@@ -83,6 +84,7 @@ public final class TenRings {
         TickEvent.PlayerTickEvent.Post.BUS.addListener(event -> {
             if (!(event.player() instanceof ServerPlayer player)) return;
             Wearer.tick(player);
+            RingReturn.tick(player);
             if (player.tickCount % 20 == 0 && RingShrines.isRightWorld(player.level())) RingShrines.tick(player.level(), player);
         });
         LivingHurtEvent.BUS.addListener((Consumer<LivingHurtEvent>) Wearer::onHurt);
@@ -90,6 +92,7 @@ public final class TenRings {
             if (event.getEntity() instanceof ServerPlayer player) Wearer.forget(player);
         });
         RingAnvil.register();
+        RingReturn.register();
         RegisterCommandsEvent.BUS.addListener(ShrineCommand::register);
     }
 

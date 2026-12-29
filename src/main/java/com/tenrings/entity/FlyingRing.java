@@ -29,6 +29,7 @@ import java.util.UUID;
  * One ring that has left your arm. Server and client both calculate the way by themselves, so it always looks smooth.
  *
  *  THROWN  flies to where you looked, and comes back to you. Hits on both ways
+ *  RETURN  comes back to you from the ground
  *  SHIELD  turns around you
  *  ABOVE   turns above you, before all ten hit together
  *
@@ -44,7 +45,7 @@ import java.util.UUID;
  *  CLOCK   lies on the ground around you                      (time)
  */
 public class FlyingRing extends ThrowableProjectile {
-    public static final int THROWN = 0, SHIELD = 1, ABOVE = 3,
+    public static final int THROWN = 0, SHIELD = 1, RETURN = 2, ABOVE = 3,
             PUNCH = 10, HOOP = 11, GUN = 12, WAVE = 13, ZAP = 14, LIFT = 16, HEAL = 17, GATE = 18, CLOCK = 19;
     /** WAVE: the ring needs so long to reach the ground. LIFT: when it falls down, and when it hits the ground. */
     public static final int WAVE_FALL = 6, LIFT_FALL = 28, LIFT_HIT = 32;
@@ -89,6 +90,15 @@ public class FlyingRing extends ThrowableProjectile {
         flying.entityData.set(DATA_X, (float) way.x);
         flying.entityData.set(DATA_Y, (float) way.y);
         flying.entityData.set(DATA_Z, (float) way.z);
+        level.addFreshEntity(flying);
+    }
+
+    /** Flies from the ground back to its owner. */
+    public static void comeBack(ServerLevel level, ServerPlayer owner, int ring, int place, int count, Vec3 from) {
+        FlyingRing flying = make(level, owner, ring, RETURN, place, count);
+        flying.setPos(from.x, from.y, from.z);
+        flying.start = from;
+        flying.life = (int) (4 + BACK + place * DELAY);
         level.addFreshEntity(flying);
     }
 
@@ -236,7 +246,7 @@ public class FlyingRing extends ThrowableProjectile {
             return;
         }
         if (owner == null) return;
-        Vec3 before = this.position(), now = this.getMode() == THROWN ? this.placeThrown(owner, this.tickCount) : this.getMode() >= PUNCH ? this.castPlace(owner, this.tickCount) : this.placeAround(owner, this.tickCount);
+        Vec3 before = this.position(), now = this.getMode() == THROWN ? this.placeThrown(owner, this.tickCount) : this.getMode() == RETURN ? this.placeThrown(owner, this.tickCount + OUT - 4.0) : this.getMode() >= PUNCH ? this.castPlace(owner, this.tickCount) : this.placeAround(owner, this.tickCount);
         this.setPos(now.x, now.y, now.z);
         if (this.level().isClientSide()) {
             IN_THE_AIR.computeIfAbsent(owner.getId(), id -> new long[RingPower.COUNT])[this.getRing()] = this.level().getGameTime();
